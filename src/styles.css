@@ -264,3 +264,130 @@
     border: 3px solid Highlight;
   }
 }
+
+.sm-dropdown {
+  position: relative;
+}
+.sm-dropdown button,
+.sm-dropdown li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font: 500 0.95rem/1.4 var(--sm-font);
+  cursor: pointer;
+  color: var(--sm-primary);
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+}
+.sm-dropdown button {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--sm-control);
+  border-radius: var(--sm-radius);
+  background: var(--sm-surface);
+}
+.sm-dropdown button:focus-visible {
+  outline: 3px solid var(--sm-focus-ring);
+  outline-offset: 3px;
+}
+.sm-dropdown svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.sm-dropdown [aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.sm-dropdown ul {
+  position: absolute;
+  z-index: 5;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 14rem;
+  overflow: auto;
+  margin: 0.4rem 0 0;
+  padding: 4px;
+  background: var(--sm-surface);
+  box-shadow: 0 10px 30px #0003;
+  border: 1px solid var(--sm-divider);
+  border-radius: 10px;
+}
+.sm-dropdown ul[inert] {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-5px);
+}
+.sm-dropdown li[data-active="true"],
+.sm-dropdown button:enabled:hover {
+  background: var(--sm-surface-hover);
+}
+.sm-dropdown [aria-selected="true"] {
+  color: var(--sm-accent-text);
+}
+.sm-btn:enabled:active {
+  transform: scale(0.97);
+}
+.sm-check input {
+  cursor: inherit;
+  flex-shrink: 0;
+}
+.sm-check input[role="switch"]:checked:before {
+  margin: 0;
+  transform: translateX(18px);
+}
+.sm-check:has(:enabled):hover,
+.sm-details summary:hover {
+  color: var(--sm-accent-text);
+}
+.sm-field :is(input, select):enabled:hover,
+.sm-btn[data-variant="secondary"]:enabled:hover {
+  border-color: var(--sm-secondary);
+}
+.sm-segments input:not(:checked) + span:hover {
+  background: var(--sm-surface-hover);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sm-dropdown ul {
+    transition:
+      opacity 160ms ease-out,
+      transform 160ms ease-out,
+      visibility 160ms;
+  }
+  .sm-dropdown svg,
+  .sm-check input:before {
+    transition: transform 180ms ease;
+  }
+  .sm-btn,
+  .sm-field :is(button, li, input, select),
+  .sm-segments span,
+  .sm-check,
+  .sm-check input,
+  .sm-details summary,
+  .sm-card,
+  .sm-badge,
+  .sm-notice {
+    transition:
+      background-color 160ms,
+      color 160ms,
+      border-color 160ms,
+      transform 130ms;
+  }
+  .sm-depth div {
+    transition: width 250ms;
+  }
+  .sm-dialog[open],
+  .sm-details[open] > :not(summary) {
+    animation: sm-enter 180ms ease-out;
+  }
+  @keyframes sm-enter {
+    from {
+      opacity: 0;
+      transform: translateY(-5px);
+    }
+  }
+}

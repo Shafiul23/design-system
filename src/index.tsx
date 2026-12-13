@@ -1,3 +1,4 @@
+import { Dropdown, type DropdownProps } from "./Dropdown.js";
 import { useId, useRef, type ComponentProps, type ReactNode } from "react";
 type Tone = "neutral" | "positive" | "negative" | "warning";
 type Content = { children: ReactNode };
@@ -63,9 +64,15 @@ export function TextField(props: Field & ComponentProps<"input">) {
     { label, hint, error, ...rest } = props;
   return field.wrap(<input {...rest} {...field.attrs} />);
 }
-export function Select(props: Field & ComponentProps<"select">) {
-  const field = useField(props),
-    { label, hint, error, ...rest } = props;
+export function Select(
+  props: Field & (ComponentProps<"select"> | DropdownProps),
+) {
+  const field = useField(props);
+  if ("options" in props) {
+    const { label, hint, error, ...rest } = props;
+    return field.wrap(<Dropdown {...rest} {...field.attrs} />);
+  }
+  const { label, hint, error, ...rest } = props;
   return field.wrap(<select {...rest} {...field.attrs} />);
 }
 type Choice = Omit<ComponentProps<"input">, "type" | "children"> & {
