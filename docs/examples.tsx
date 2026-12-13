@@ -16,6 +16,16 @@ import {
   Disclosure,
   Dialog,
   Modal,
+  Avatar,
+  Breadcrumbs,
+  Divider,
+  Pagination,
+  Progress,
+  RadioGroup,
+  Skeleton,
+  Slider,
+  Tabs,
+  TextArea,
 } from "../src";
 
 export function ButtonDemo() {
@@ -303,5 +313,172 @@ export function ModalDemo() {
         </form>
       </Modal>
     </>
+  );
+}
+
+export function TextAreaDemo() {
+  const [text, set] = useState("");
+  return (
+    <TextArea
+      label="Feedback"
+      placeholder="What would you improve?"
+      value={text}
+      onChange={(e) => set(e.target.value)}
+      hint={text.length + " / 120 characters"}
+      error={
+        text.length > 120
+          ? "Remove " + (text.length - 120) + " characters"
+          : undefined
+      }
+    />
+  );
+}
+export function RadioGroupDemo() {
+  const [value, set] = useState("weekly");
+  return (
+    <RadioGroup
+      label="Email digest"
+      value={value}
+      onChange={set}
+      options={[
+        { label: "Every morning", value: "daily" },
+        { label: "Once a week", value: "weekly" },
+        { label: "Never", value: "off" },
+      ]}
+    />
+  );
+}
+export function SliderDemo() {
+  const [volume, set] = useState(65);
+  return (
+    <Slider
+      label="Volume"
+      step={5}
+      value={volume}
+      onChange={set}
+      format={(n) => n + "%"}
+    />
+  );
+}
+export function ProgressDemo() {
+  const [done, set] = useState(2);
+  return (
+    <div style={{ width: "min(100%, 320px)", display: "grid", gap: 20 }}>
+      <Progress
+        label={"Uploading files · " + done + " of 5"}
+        value={done}
+        max={5}
+      />
+      <Button
+        variant="secondary"
+        onClick={() => set(done === 5 ? 0 : done + 1)}
+      >
+        {done === 5 ? "Restart" : "Upload next"}
+      </Button>
+    </div>
+  );
+}
+export function TabsDemo() {
+  const [value, set] = useState("profile");
+  return (
+    <Tabs
+      label="Account settings"
+      value={value}
+      onChange={set}
+      items={[
+        {
+          id: "profile",
+          label: "Profile",
+          content: <TextField label="Public name" defaultValue="Alex" />,
+        },
+        {
+          id: "privacy",
+          label: "Privacy",
+          content: <Switch label="Show profile" defaultChecked />,
+        },
+        {
+          id: "alerts",
+          label: "Alerts",
+          content: <Checkbox label="Email updates" />,
+        },
+      ]}
+    />
+  );
+}
+export function PaginationDemo() {
+  const [page, set] = useState(1);
+  const entries = ["Draft", "In review", "Published"];
+  return (
+    <div style={{ display: "grid", justifyItems: "center", gap: 16 }}>
+      <strong>{entries[page - 1]}</strong>
+      <Pagination
+        label="Article status"
+        page={page}
+        pages={entries.length}
+        onChange={set}
+      />
+    </div>
+  );
+}
+export function BreadcrumbsDemo() {
+  return (
+    <Breadcrumbs
+      items={[
+        { label: "Introduction", href: "#introduction" },
+        { label: "Tokens", href: "#tokens" },
+      ]}
+      current="Breadcrumbs"
+    />
+  );
+}
+export function AvatarDemo() {
+  return (
+    <>
+      <Avatar name="Sam Lee" size={32} />
+      <Avatar name="Jules" size={48} />
+      <Avatar name="Alex Morgan" size={64} />
+    </>
+  );
+}
+export function DividerDemo() {
+  return (
+    <div style={{ display: "grid", gap: 16, width: "min(100%,320px)" }}>
+      <Button>Continue with email</Button>
+      <Divider label="or" />
+      <Button variant="secondary">Use a passkey</Button>
+    </div>
+  );
+}
+export function SkeletonDemo() {
+  const [loading, set] = useState(true);
+  return (
+    <div style={{ display: "grid", width: "min(100%,320px)", gap: 20 }}>
+      <div
+        aria-busy={loading}
+        style={{ display: "flex", alignItems: "center", gap: 12 }}
+      >
+        {loading ? (
+          <>
+            <Skeleton shape="circle" height={48} />
+            <div style={{ display: "grid", flex: 1, gap: 8 }}>
+              <Skeleton width="55%" />
+              <Skeleton width="85%" />
+            </div>
+          </>
+        ) : (
+          <>
+            <Avatar name="Alex Morgan" size={48} />
+            <div>
+              Alex Morgan
+              <br />
+              Product designer
+            </div>
+          </>
+        )}
+      </div>
+      <Button variant="secondary" onClick={() => set(!loading)}>
+        {loading ? "Show content" : "Show placeholder"}
+      </Button>
+    </div>
   );
 }

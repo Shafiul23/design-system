@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+import { categories } from "./guidance";
 import * as demos from "./examples";
 import source from "./examples.tsx?raw";
 
@@ -58,7 +59,7 @@ const tone = [
     "Sets the status colour. Defaults to neutral.",
   ],
 ];
-export const items = [
+const catalogue = [
   entry(
     "Button",
     "Triggers an action or event when clicked or activated with the keyboard.",
@@ -69,6 +70,17 @@ export const items = [
         "primary | secondary | quiet",
         "Sets the visual emphasis. Defaults to primary.",
       ],
+      [
+        "size",
+        "small | medium | large",
+        "Defaults to medium. Use large for prominent touch actions.",
+      ],
+      [
+        "loading",
+        "boolean",
+        "Disables activation and shows a spinner. Keep the label in place.",
+      ],
+      ["fullWidth", "boolean", "Stretch across the parent container."],
       ["disabled", "boolean", "Prevents interaction and dims the button."],
       [
         "type",
@@ -249,4 +261,182 @@ export const items = [
     ],
     "Modal, Button, TextField",
   ),
+  entry(
+    "TextArea",
+    "Collect a longer reply and show guidance as someone types.",
+    '<TextArea label="Notes" rows={5} />',
+    [
+      ...field,
+      ["rows", "number", "Initial visible lines. Defaults to four."],
+      [
+        "value / onChange",
+        "textarea props",
+        "Use a string and a native change handler for controlled text.",
+      ],
+    ],
+  ),
+  entry(
+    "RadioGroup",
+    "Offer mutually exclusive choices with visible labels.",
+    '<RadioGroup label="Delivery" options={options} value={delivery} onChange={setDelivery} />',
+    [
+      label,
+      [
+        "options",
+        "{label, value, disabled?}[]",
+        "Use unique string values. Disabled options remain visible.",
+      ],
+      ["value", "string", "Selected option value."],
+      ["onChange", "(value: string) => void", "Store the new selection."],
+      [
+        "name",
+        "string",
+        "Field name for form submission. Generated when omitted.",
+      ],
+      [
+        "required / disabled",
+        "boolean",
+        "Require a selection or disable the entire fieldset.",
+      ],
+    ],
+  ),
+  entry(
+    "Slider",
+    "Set a numeric value within a range using touch, mouse or keyboard.",
+    '<Slider label="Brightness" value={level} onChange={setLevel} />',
+    [
+      label,
+      ["min / max", "number", "Range boundaries. Defaults to 0 and 100."],
+      ["step", "number", "Positive increment. Defaults to 1."],
+      ["value", "number", "Supply an in-range value aligned to the step."],
+      [
+        "onChange",
+        "(value: number) => void",
+        "Receives a number during dragging.",
+      ],
+      [
+        "format",
+        "(value: number) => string",
+        "Adds units to the readout and accessible value.",
+      ],
+      [
+        "name / disabled",
+        "string / boolean",
+        "Form field name and disabled state.",
+      ],
+    ],
+  ),
+  entry(
+    "Tabs",
+    "Switch between related panels without losing edits.",
+    '<Tabs label="Settings" items={items} value={tab} onChange={setTab} />',
+    [
+      label,
+      [
+        "items",
+        "{id, label, content}[]",
+        "Unique string IDs, short text labels and React panel content.",
+      ],
+      [
+        "value",
+        "string",
+        "Active ID. Unknown IDs fall back to the first panel.",
+      ],
+      [
+        "onChange",
+        "(id: string) => void",
+        "Update the active ID immediately on selection.",
+      ],
+    ],
+    "Tabs, TextField, Switch, Checkbox",
+  ),
+  entry(
+    "Pagination",
+    "Move one page at a time through a bounded collection.",
+    '<Pagination label="Results" page={page} pages={8} onChange={setPage} />',
+    [
+      label,
+      ["page", "number", "Current page, starting at 1."],
+      [
+        "pages",
+        "number",
+        "Total pages. Render an empty state for zero results.",
+      ],
+      [
+        "onChange",
+        "(page: number) => void",
+        "Load the requested page and update the current page.",
+      ],
+    ],
+  ),
+  entry(
+    "Breadcrumbs",
+    "Show the current location within a hierarchy.",
+    '<Breadcrumbs items={[{label:"Home", href:"/"}]} current="Settings" />',
+    [
+      [
+        "items",
+        "{label, href}[]",
+        "Ancestors from root to parent. Each URL must be unique.",
+      ],
+      ["current", "string", "Current page, rendered as plain text."],
+      ["label", "string", "Navigation landmark name. Defaults to Breadcrumb."],
+    ],
+  ),
+  entry(
+    "Progress",
+    "Communicate how much of a task is complete.",
+    '<Progress label="Saving" value={75} />',
+    [
+      label,
+      [
+        "value",
+        "number",
+        "Clamped to the range. Omit for an unknown duration.",
+      ],
+      ["max", "number", "Positive total. Defaults to 100."],
+    ],
+    "Progress, Button",
+  ),
+  entry(
+    "Skeleton",
+    "Reserve space for content while it loads.",
+    '<Skeleton shape="block" height={120} />',
+    [
+      [
+        "shape",
+        "line | block | circle",
+        "Defaults to line. Circles use height for both dimensions.",
+      ],
+      [
+        "width / height",
+        "number | string",
+        "Pixels or CSS lengths. Defaults to 100% by 1em.",
+      ],
+    ],
+    "Skeleton, Avatar, Button",
+  ),
+  entry(
+    "Avatar",
+    "Identify people with a photo or automatically derived initials.",
+    '<Avatar name="Sam Lee" size={48} />',
+    [
+      ["name", "string", "Accessible name and source of fallback initials."],
+      ["src", "string", "Optional image URL. Failed images reveal initials."],
+      ["size", "number", "Diameter in pixels. Defaults to 40."],
+    ],
+  ),
+  entry(
+    "Divider",
+    "Separate groups of content with a rule or short label.",
+    '<Divider label="or" />',
+    [["label", "string", "Optional text in the centre of the rule."]],
+    "Divider, Button",
+  ),
 ];
+export const items = Object.entries(categories).flatMap(([category, names]) =>
+  names.map((name) => ({
+    ...catalogue.find((item) => item.name === name)!,
+    category,
+  })),
+);

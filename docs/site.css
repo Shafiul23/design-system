@@ -38,7 +38,13 @@
   outline: 2px solid var(--gold);
   outline-offset: 2px;
 }
-.site button:not(.sm-btn, .sm-dropdown button) {
+.site
+  button:not(
+    .sm-btn,
+    .sm-dropdown button,
+    .sm-pagination button,
+    [role="tab"]
+  ) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -51,7 +57,13 @@
   padding: 8px;
   border-radius: 6px;
 }
-.site button:not(.sm-btn, .sm-dropdown button):hover,
+.site
+  button:not(
+    .sm-btn,
+    .sm-dropdown button,
+    .sm-pagination button,
+    [role="tab"]
+  ):hover,
 aside a:hover {
   background: var(--hover);
   color: var(--text);
@@ -607,4 +619,67 @@ aside a[aria-current] svg {
   .swatch div {
     transition: background-color 200ms;
   }
+}
+.usage-note {
+  color: var(--sub);
+  line-height: 1.65;
+  max-width: 72ch;
+  margin: 0 0 18px;
+}
+.stage > :is(.sm-slider, .sm-progress, .sm-tabs) {
+  max-width: 380px;
+}
+.stage .sm-slider input {
+  margin: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site aside a,
+  .site .toolbar button {
+    transition:
+      background-color var(--sm-fast),
+      color var(--sm-fast);
+  }
+  .site .stage:not([hidden]),
+  .frame > pre {
+    animation: sm-enter var(--sm-normal) var(--sm-ease);
+  }
+}
+.playground {
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+.playground summary {
+  padding: 16px 20px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text);
+}
+.playground summary::marker {
+  color: var(--gold);
+}
+.play-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: 16px;
+  padding: 16px 20px 0;
+  border-top: 1px solid var(--line);
+}
+.play-controls .sm-field {
+  min-width: 0;
+}
+.play-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  padding: 10px 20px;
+}
+.playground .stage:not([hidden]) {
+  min-height: 130px;
+  border-top: 1px solid var(--line);
+}
+.playground .snippet {
+  border-width: 1px 0 0;
+  border-radius: 0 0 12px 12px;
 }

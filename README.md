@@ -17,7 +17,7 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. Browse the 16 components or press Cmd/Ctrl+K to search. Each section has a live preview, the complete example source, a usage snippet and a props table. Copy a section link from the sidebar to share it. The theme switch remembers your choice. Explore Introduction, Colours and Tokens under Foundations for setup instructions and live theme values.
+Open the local URL printed by Vite. Browse the 26 components or press Cmd/Ctrl+K to search. Each section has a live preview, the complete example source, a usage snippet and a props table. Copy a section link from the sidebar to share it. The theme switch remembers your choice. Explore Introduction, Colours and Tokens under Foundations for setup instructions and live theme values.
 
 ## Use in another project
 
@@ -63,6 +63,22 @@ See [typed props](src/index.tsx) and [working examples](docs/examples.tsx). Nati
 | Disclosure | Pass a title and optional detail as children. Native summary toggles with Enter or Space. |
 | Dialog | Supply trigger text, title and body children. Native modal supports Escape and restores focus to the trigger. |
 | Modal | Control visibility with open and onClose. Supply a title, form and actions for tasks that need validation before closing. |
+| TextArea | Share the TextField label, hint and error pattern with a multiline native input. |
+| RadioGroup | Choose one value using a labelled fieldset and native radio buttons. |
+| Slider | Set a number with optional units through format. |
+| Tabs | Switch related panels with arrow keys, Home and End. Hidden panels preserve local state. |
+| Breadcrumbs | Link ancestors and identify the current page. |
+| Pagination | Step through one-based pages. Keep data fetching in the application. |
+| Progress | Supply value and max for measured work. Omit value for unknown durations. |
+| Skeleton | Reserve layout with line, circle or block placeholders. Set aria-busy on the loading region. |
+| Avatar | Supply name and optional src. Initials appear when no image is available. |
+| Divider | Separate groups with an optional short label. |
+
+## Motion and accessibility
+
+Explore the Motion page in Foundations. The stylesheet exposes `--sm-fast`, `--sm-normal`, `--sm-slow` and `--sm-ease`. Custom motion runs only when the browser reports no reduced-motion preference. Native controls follow the browser. Animated disclosure sizing and dialog exits progressively enhance browsers with discrete CSS transitions.
+
+Use the Button playground to try size, variant, full width, loading and disabled states. Copy the generated JSX or open Code for a complete example. Use the arrow keys in documentation search to focus a result and Enter to follow it.
 
 ## Why these components
 
@@ -80,4 +96,4 @@ npm pack --dry-run
 
 Set CHROME_PATH to use an existing Chromium executable. The check builds ESM and declarations in dist, type-checks the examples and builds the static catalogue in site. Playwright tests the production site at 375 and 1280 pixels in both themes, with axe scans of the initial views. Automated checks cannot verify screen reader quality. Before release, review VoiceOver, zoom, forced colours and Safari manually.
 
-For each new component, add a typed export, scoped styles, a catalogue example and a behaviour check. To refresh the README previews run `PREVIEW=1 npm run check` on macOS or Linux and copy /tmp/Dark1280.png and /tmp/Light1280.png to docs/dark.png and docs/light.png.
+For each new component, add a category and usage note in docs/guidance.ts, a sidebar icon, a typed export, scoped styles, a catalogue example and a behaviour check. To refresh the README previews run `PREVIEW=1 npm run check` on macOS or Linux and copy /tmp/Dark1280.png and /tmp/Light1280.png to docs/dark.png and docs/light.png.

@@ -1,9 +1,11 @@
+import { Switch, Progress, Button } from "../src";
 import React, { useLayoutEffect, useRef, useState } from "react";
 
 export const guides = [
   { id: "introduction", name: "Introduction" },
   { id: "colours", name: "Colours" },
   { id: "tokens", name: "Tokens" },
+  { id: "motion", name: "Motion" },
 ];
 const groups = [
   [
@@ -57,7 +59,9 @@ export function Foundations({
   return (
     <section ref={root} className="guide" id={guide.id}>
       <h1>{guide.name}</h1>
-      {guide.id === "introduction" ? (
+      {guide.id === "motion" ? (
+        <Motion />
+      ) : guide.id === "introduction" ? (
         <>
           <p className="intro">
             Shafiul UI is a collection of React components for forms, feedback
@@ -139,5 +143,55 @@ export function Foundations({
         </>
       )}
     </section>
+  );
+}
+
+function Motion() {
+  const [on, set] = useState(false);
+  return (
+    <>
+      <p className="intro">
+        Use motion to show what changed. Keep the next action available while a
+        transition finishes.
+      </p>
+      <div className="frame">
+        <div className="stage">
+          <Switch
+            label="Try a state change"
+            checked={on}
+            onChange={(e) => set(e.target.checked)}
+          />
+          <Progress label="Example progress" value={on ? 85 : 25} />
+          <Button variant="secondary" onClick={() => set(!on)}>
+            Replay transition
+          </Button>
+        </div>
+      </div>
+      <h2>Timing</h2>
+      <p>
+        <code>--sm-fast</code> · 130 ms for presses and hover feedback.
+      </p>
+      <p>
+        <code>--sm-normal</code> · 190 ms for panel changes and dialog exits.
+      </p>
+      <p>
+        <code>--sm-slow</code> · 260 ms for progress changes and expanding
+        sections.
+      </p>
+      <h2>Reduced motion</h2>
+      <p>
+        Enable reduced motion in your device settings and try the example again.
+        State changes remain visible without custom movement. Skeletons stay
+        still. Native controls may follow browser preferences.
+      </p>
+      <h2>Apply the tokens</h2>
+      <pre className="frame">
+        <code>
+          {
+            "@media (prefers-reduced-motion: no-preference) {\n  .panel {\n    transition: opacity var(--sm-normal) var(--sm-ease);\n  }\n}"
+          }
+        </code>
+      </pre>
+    </>
   );
 }

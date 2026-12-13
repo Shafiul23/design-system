@@ -1,3 +1,5 @@
+import { Button, TextField, Select, Switch } from "../src";
+import { guidance, categories } from "./guidance";
 import React, { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import { Foundations, guides } from "./Foundations";
@@ -60,6 +62,93 @@ function Code({ text }: { text: string }) {
     </pre>
   );
 }
+function ButtonPlayground() {
+  const [variant, setVariant] = useState<"primary" | "secondary" | "quiet">(
+    "primary",
+  );
+  const [size, setSize] = useState<"small" | "medium" | "large">("medium");
+  const [loading, setLoading] = useState(false);
+  const [disabled, setDisabled] = useState(false);
+  const [wide, setWide] = useState(false);
+  const [label, setLabel] = useState("Save changes");
+  const text = label.trim() || "Save changes";
+  const jsx =
+    '<Button variant="' +
+    variant +
+    '" size="' +
+    size +
+    '"' +
+    (wide ? " fullWidth" : "") +
+    (loading ? " loading" : "") +
+    (disabled ? " disabled" : "") +
+    ">{" +
+    JSON.stringify(text) +
+    "}</Button>";
+  return (
+    <details className="playground">
+      <summary>Button playground</summary>
+      <div className="play-controls">
+        <TextField
+          label="Button label"
+          maxLength={36}
+          value={label}
+          onChange={(e) => setLabel(e.target.value)}
+        />
+        <Select
+          label="Variant"
+          value={variant}
+          onChange={(e) => setVariant(e.target.value as typeof variant)}
+        >
+          {["primary", "secondary", "quiet"].map((v) => (
+            <option key={v}>{v}</option>
+          ))}
+        </Select>
+        <Select
+          label="Size"
+          value={size}
+          onChange={(e) => setSize(e.target.value as typeof size)}
+        >
+          {["small", "medium", "large"].map((v) => (
+            <option key={v}>{v}</option>
+          ))}
+        </Select>
+      </div>
+      <div className="play-options">
+        <Switch
+          label="Full width"
+          checked={wide}
+          onChange={(e) => setWide(e.target.checked)}
+        />
+        <Switch
+          label="Loading"
+          checked={loading}
+          onChange={(e) => setLoading(e.target.checked)}
+        />
+        <Switch
+          label="Disabled"
+          checked={disabled}
+          onChange={(e) => setDisabled(e.target.checked)}
+        />
+      </div>
+      <div className="stage">
+        <Button
+          size={size}
+          variant={variant}
+          fullWidth={wide}
+          disabled={disabled}
+          loading={loading}
+        >
+          {text}
+        </Button>
+      </div>
+      <div className="frame snippet">
+        <Copy text={jsx} />
+        <Code text={jsx} />
+      </div>
+    </details>
+  );
+}
+
 function Section({ item }: { item: (typeof items)[number] }) {
   const { id, name, description, Demo, props, code, usage } = item;
   const [mode, set] = useState("Preview");
@@ -96,7 +185,9 @@ function Section({ item }: { item: (typeof items)[number] }) {
         </div>
         {mode === "Code" && <Code text={code} />}
       </div>
+      {id === "button" && <ButtonPlayground key={key} />}
       <h2>Usage</h2>
+      <p className="usage-note">{guidance[name]}</p>
       <div className="frame snippet">
         <Copy text={snippet} />
         <Code text={snippet} />
@@ -140,7 +231,10 @@ function App() {
   );
   const nextTheme = theme === "dark" ? "light" : "dark";
   const matches = (i: { name: string }) =>
-    i.name.toLowerCase().includes(query.toLowerCase().replace(/[\s-]/g, ""));
+    i.name
+      .toLowerCase()
+      .replace(/[\s-]/g, "")
+      .includes(query.toLowerCase().replace(/[\s-]/g, ""));
   const pages = guides.filter(matches);
   const [active, select] = useState(items[0]);
   const search = useRef<HTMLInputElement>(null);
@@ -265,8 +359,20 @@ function App() {
                 value={query}
                 onChange={(e) => filter(e.target.value)}
                 onKeyDown={(e) => {
+                  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                    e.preventDefault();
+                    const results =
+                      document.querySelectorAll<HTMLAnchorElement>(
+                        "aside nav a",
+                      );
+                    results[
+                      e.key === "ArrowDown" ? 0 : results.length - 1
+                    ]?.focus();
+                  }
                   if (e.key === "Enter")
-                    document.querySelector<HTMLAnchorElement>("nav a")?.click();
+                    document
+                      .querySelector<HTMLAnchorElement>("aside nav a")
+                      ?.click();
                 }}
               />
               {query ? (
@@ -277,7 +383,20 @@ function App() {
                 <kbd>⌘ K</kbd>
               )}
             </div>
-            <nav aria-label="Documentation">
+            <nav
+              aria-label="Documentation"
+              onKeyDown={(e) => {
+                if (!["ArrowDown", "ArrowUp"].includes(e.key)) return;
+                const links = Array.from(e.currentTarget.querySelectorAll("a"));
+                const index = links.indexOf(
+                  document.activeElement as HTMLAnchorElement,
+                );
+                e.preventDefault();
+                const next = links[index + (e.key === "ArrowDown" ? 1 : -1)];
+                if (next) next.focus();
+                else search.current?.focus();
+              }}
+            >
               {pages.length > 0 && (
                 <>
                   <div className="caption">Foundations</div>
@@ -294,22 +413,32 @@ function App() {
                   ))}
                 </>
               )}
-              {links.length > 0 && (
-                <div className="caption">
-                  Components <span>{links.length}</span>
-                </div>
-              )}
-              {links.map((i) => (
-                <a
-                  key={i.id}
-                  href={"#" + i.id}
-                  onClick={follow}
-                  aria-current={!guide && active === i ? "location" : undefined}
-                >
-                  <Icon name={i.id} />
-                  {i.name}
-                </a>
-              ))}
+              {Object.keys(categories).map((category) => {
+                const group = links.filter(
+                  (item) => item.category === category,
+                );
+                if (!group.length) return null;
+                return (
+                  <React.Fragment key={category}>
+                    <div className="caption">
+                      {category} <span>{group.length}</span>
+                    </div>
+                    {group.map((i) => (
+                      <a
+                        key={i.id}
+                        href={"#" + i.id}
+                        onClick={follow}
+                        aria-current={
+                          !guide && active === i ? "location" : undefined
+                        }
+                      >
+                        <Icon name={i.id} />
+                        {i.name}
+                      </a>
+                    ))}
+                  </React.Fragment>
+                );
+              })}
               {!links.length && !pages.length && <p>No results found</p>}
             </nav>
           </aside>

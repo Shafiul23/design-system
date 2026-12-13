@@ -8,18 +8,36 @@ import {
 } from "react";
 type Tone = "neutral" | "positive" | "negative" | "warning";
 type Content = { children: ReactNode };
+export type ButtonProps = ComponentProps<"button"> & {
+  variant?: "primary" | "secondary" | "quiet";
+  size?: "small" | "medium" | "large";
+  loading?: boolean;
+  fullWidth?: boolean;
+};
 export function Button({
+  size = "medium",
+  loading = false,
+  fullWidth = false,
+  disabled,
+  children,
   variant = "primary",
   className = "",
   ...props
-}: ComponentProps<"button"> & { variant?: "primary" | "secondary" | "quiet" }) {
+}: ButtonProps) {
   return (
     <button
       type="button"
       className={"sm-btn " + className}
       data-variant={variant}
+      data-size={size}
+      data-full-width={fullWidth || undefined}
       {...props}
-    />
+      disabled={disabled || loading}
+      aria-busy={loading || props["aria-busy"]}
+    >
+      {loading && <span aria-hidden className="sm-spinner" />}
+      {children}
+    </button>
   );
 }
 export function IconButton({
@@ -292,4 +310,12 @@ export function Modal({
       {children}
     </dialog>
   );
+}
+export * from "./Controls.js";
+
+export type TextAreaProps = Field & ComponentProps<"textarea">;
+export function TextArea(props: TextAreaProps) {
+  const field = useField(props);
+  const { label, hint, error, ...rest } = props;
+  return field.wrap(<textarea rows={4} {...rest} {...field.attrs} />);
 }

@@ -55,12 +55,33 @@ try {
       );
       await first.getByRole("button", { name: "Preview", exact: true }).click();
       await first.getByText("Primary clicked").waitFor();
+      // Playground state and generated code reset together.
+      const play = first.locator(".playground");
+      await play.locator("summary").click();
+      await play.getByLabel("Variant").selectOption("secondary");
+      await play.getByLabel("Size").selectOption("large");
+      await play.getByRole("switch", { name: "Loading" }).click();
+      const example = play.getByRole("button", { name: "Save changes" });
+      assert(await example.isDisabled());
+      assert.equal(await example.getAttribute("aria-busy"), "true");
+      assert.match(
+        await play.locator("pre").innerText(),
+        /variant="secondary" size="large" loading/,
+      );
+      await first.getByRole("button", { name: "Reset preview" }).click();
+      assert.equal(await play.getAttribute("open"), null);
       const menu = get("button", "Toggle sidebar");
       if (width === 375) await menu.click();
-      assert.equal(await p.locator("nav a").count(), 19);
+      assert.equal(await p.locator("aside nav a").count(), 30);
       await get("textbox", "Search documentation").fill("sel");
-      assert.equal(await p.locator("nav a").count(), 1);
-      await get("link", "Select").click();
+      assert.equal(await p.locator("aside nav a").count(), 1);
+      await p.keyboard.press("ArrowDown");
+      assert(
+        await get("link", "Select").evaluate(
+          (el) => el === document.activeElement,
+        ),
+      );
+      await p.keyboard.press("Enter");
       await p.waitForURL("**/#select");
       const combo = get("combobox", "Email frequency");
       await p.locator("main:not([inert])").waitFor();
@@ -131,9 +152,73 @@ try {
       const field = get("textbox", "Display name");
       await field.fill("a".repeat(25));
       assert.equal(await field.getAttribute("aria-invalid"), "true");
-      for (const name of ["Introduction", "Colours", "Tokens"]) {
+      const area = get("textbox", "Feedback");
+      await area.fill("a".repeat(121));
+      assert.equal(await area.getAttribute("aria-invalid"), "true");
+      await area.fill("Okay");
+      assert.equal(await area.getAttribute("aria-invalid"), null);
+      await get("radio", "Once a week").press("ArrowLeft");
+      assert(await get("radio", "Every morning").isChecked());
+      const slider = get("slider", "Volume");
+      await slider.press("ArrowRight");
+      assert.equal(await slider.getAttribute("aria-valuetext"), "70%");
+      await get("textbox", "Public name").fill("Jess");
+      await get("tab", "Profile").press("ArrowLeft");
+      assert.equal(
+        await get("tab", "Alerts").getAttribute("aria-selected"),
+        "true",
+      );
+      await get("tab", "Alerts").press("Home");
+      assert.equal(await get("textbox", "Public name").inputValue(), "Jess");
+      assert(await get("button", "Previous page").isDisabled());
+      await get("button", "Next page").click();
+      await get("button", "Next page").click();
+      assert(await get("button", "Next page").isDisabled());
+      assert.equal(
+        await p.locator(".sm-crumbs [aria-current]").innerText(),
+        "Breadcrumbs",
+      );
+      await get("button", "Upload next").click();
+      assert.equal(
+        await p.locator("#progress progress").getAttribute("value"),
+        "3",
+      );
+      await get("button", "Show content").click();
+      await p
+        .locator("#skeleton")
+        .getByRole("img", { name: "Alex Morgan" })
+        .waitFor();
+      await get("button", "Show placeholder").click();
+      assert.equal(
+        await p.locator("#avatar .sm-avatar").first().innerText(),
+        "SL",
+      );
+      assert.equal(
+        await p.locator("#divider [role=separator]").innerText(),
+        "or",
+      );
+      await p.emulateMedia({ reducedMotion: "reduce" });
+      assert.equal(
+        await p
+          .locator(".sm-skeleton")
+          .first()
+          .evaluate((el) => getComputedStyle(el, "::before").animationName),
+        "none",
+      );
+      assert.equal(
+        await p
+          .locator(".sm-tabs [role=tab]")
+          .first()
+          .evaluate((el) => getComputedStyle(el).transitionDuration),
+        "0s",
+      );
+      await p.emulateMedia({ reducedMotion: "no-preference" });
+      for (const name of ["Introduction", "Colours", "Tokens", "Motion"]) {
         if (width === 375) await menu.click();
-        await get("link", name).click();
+        await p
+          .locator("aside")
+          .getByRole("link", { name, exact: true })
+          .click();
         await get("heading", name).waitFor();
         if (name === "Colours") {
           assert.equal(await p.locator(".swatch").count(), 23);

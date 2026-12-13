@@ -32,6 +32,19 @@ const paths: Record<string, string> = {
   Code: "m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16",
   reset: "M3 10a9 9 0 1 1 2 8M3 4v6h6",
   copy: "M9 9h12v12H9ZM15 6V3H3v12h3",
+  avatar:
+    "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 9a3 3 0 1 0 6 0 3 3 0 1 0-6 0M6 18q6-8 12 0",
+  "radio-group":
+    "M3 7a3 3 0 1 0 6 0 3 3 0 1 0-6 0M3 17a3 3 0 1 0 6 0 3 3 0 1 0-6 0M13 7h8m-8 10h8M6 7h.1",
+  "text-area": "M3 4h18v16H3zM7 9h10M7 13h5m4 4 2-2",
+  slider: "M2 12h10m6 0h4m-10 0a3 3 0 1 0 6 0 3 3 0 1 0-6 0",
+  progress: "M2 9h20v6H2zM5 12h8",
+  skeleton: "M3 4h18v8H3zM3 16h18M3 20h10",
+  tabs: "M2 8h20v12H2zM2 8V4h7v4m4-3h7",
+  breadcrumbs: "M2 12h4m3-4 4 4-4 4m8-4h5",
+  pagination: "m6 8-4 4 4 4m12-8 4 4-4 4M11 9l2-1v8",
+  divider: "M2 12h20M7 6h10M7 18h10",
+  motion: "M3 7h8M2 12h5M4 17h7M10 12a6 6 0 1 0 12 0 6 6 0 1 0-12 0",
   done: "m4 12 5 5L20 6",
   close: "M6 6l12 12M6 18 18 6",
 };
