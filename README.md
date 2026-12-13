@@ -2,11 +2,11 @@
 
 A private React 19 and TypeScript library for dashboards. The catalogue uses simulated prices and local state. It never connects to an exchange.
 
-[Dark preview](docs/dark.png) · [Light preview](docs/light.png) · [Interactive examples in TSX](docs/main.tsx)
+[Dark preview](docs/dark.png) · [Light preview](docs/light.png) · [Interactive examples in TSX](docs/examples.tsx)
 
 | Dark | Light |
 | --- | --- |
-| ![Market controls in dark mode](docs/dark.png) | ![Market controls in light mode](docs/light.png) |
+| ![Component documentation in dark mode](docs/dark.png) | ![Component documentation in light mode](docs/light.png) |
 
 ## Run locally
 
@@ -17,7 +17,7 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. Change the theme, select an asset, use the arrow keys to change the period, hide depth or clear the view name to see validation.
+Open the local URL printed by Vite. Browse the 15 components or press Cmd/Ctrl+K to search. Each section has a live preview, the complete example source, a usage snippet and a props table. Copy a section link from the sidebar to share it. The theme switch remembers your choice. Open Dashboard example to try the components together.
 
 ## Use in another project
 
@@ -43,14 +43,14 @@ The default theme is dark. Set `data-theme="light"` or `data-theme="dark"` on th
 
 ## Component guide
 
-See [typed props](src/index.tsx) and [working examples](docs/main.tsx). Native controls accept React event handlers.
+See [typed props](src/index.tsx) and [working examples](docs/examples.tsx). Native controls accept React event handlers.
 
 | Component | Use |
 | --- | --- |
 | Button | Set variant to primary, secondary or quiet. Defaults to type button. Set type submit for forms. |
 | IconButton | Supply a descriptive label and an icon child. Use aria-pressed for toggles. |
 | TextField | Supply label and optional hint or error. Error replaces hint and sets aria-invalid. |
-| Select | Pass label and native option children. Prefer short lists. |
+| Select | Pass label, options, value and onValueChange for the animated listbox. Use option children and onChange for a native select. |
 | Checkbox | Pass label and checked or defaultChecked for a form choice. |
 | Switch | Same props as Checkbox for a setting applied immediately. |
 | SegmentedControl | Supply label, unique string options, value and onChange. Use arrow keys within the radio group. |
@@ -67,7 +67,7 @@ See [typed props](src/index.tsx) and [working examples](docs/main.tsx). Native c
 
 The dashboard already has feed status, grouping, direction toggles, market summaries and depth rows. The reusable pieces are selection, state, formatted values and proportional bars. Keep exchange subscriptions, rounding, sorting and virtualisation in the application.
 
-[Carbon](https://carbondesignsystem.com/components/overview/) informed the choice of table and status patterns. [GOV.UK](https://design-system.service.gov.uk/components/) informed labelled fields and errors. [WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/) informed keyboard expectations. Native select, radio, dialog and details elements keep browser behaviour intact. Add a custom combobox or grid when a product needs search or cell navigation.
+[Carbon](https://carbondesignsystem.com/components/overview/) informed the choice of table and status patterns. [GOV.UK](https://design-system.service.gov.uk/components/) informed labelled fields and errors. [WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/) informed keyboard expectations. The optional custom Select uses a button with combobox semantics and an associated listbox. Native select, radio, dialog and details elements keep browser behaviour intact. Use a searchable input or grid when a product needs search or cell navigation.
 
 ## Verification and contributions
 
