@@ -20,7 +20,9 @@ try {
     });
     const get = (role, name) => p.getByRole(role, { name, exact: true });
     for (const theme of ["Dark", "Light"]) {
-      await get("button", theme.toLowerCase() + " mode").click();
+      const themeSwitch = get("switch", "Dark mode");
+      if (theme === "Light") await themeSwitch.click();
+      assert.equal(await themeSwitch.isChecked(), theme === "Dark");
       await p.waitForTimeout(300);
       assert.equal(
         await p.locator(".site").getAttribute("data-theme"),
@@ -55,8 +57,8 @@ try {
       await first.getByText("Primary clicked").waitFor();
       const menu = get("button", "Toggle sidebar");
       if (width === 375) await menu.click();
-      assert.equal(await p.locator("nav a").count(), 15);
-      await get("textbox", "Search components").fill("sel");
+      assert.equal(await p.locator("nav a").count(), 18);
+      await get("textbox", "Search documentation").fill("sel");
       assert.equal(await p.locator("nav a").count(), 1);
       await get("link", "Select").click();
       await p.waitForURL("**/#select");
@@ -75,34 +77,42 @@ try {
         .getByRole("button", { name: "Reset preview" })
         .click();
       assert.equal(await combo.innerText(), "Weekly");
-      if (width === 375) await menu.click();
-      await get("link", "Dashboard example").click();
-      await p.locator(".dashboard").waitFor();
       const trigger = get("button", "Open dialog");
       await trigger.focus();
       await p.keyboard.press("Enter");
-      await get("dialog", "Feed details").waitFor();
+      await get("dialog", "Export ready").waitFor();
       await p.keyboard.press("Escape");
       await p.locator("dialog").waitFor({ state: "hidden" });
       assert(await trigger.evaluate((el) => el === document.activeElement));
-      await get("radio", "1D").focus();
+      await get("radio", "Day").focus();
       await p.keyboard.press("ArrowRight");
-      assert(await get("radio", "1W").isChecked());
-      await p.getByText("1D", { exact: true }).click();
-      const toggle = get("switch", "Show depth");
+      assert(
+        await p
+          .locator("#segmented-control")
+          .getByRole("radio", { name: "Week" })
+          .isChecked(),
+      );
+      const toggle = get("switch", "Push notifications");
       await toggle.click();
-      assert.equal(await get("columnheader", "Depth").count(), 0);
-      await toggle.click();
-      await get("combobox", "Featured asset").selectOption("ETH");
-      await p.getByText("ETH / USD").waitFor();
-      const field = get("textbox", "View name");
-      await field.fill("");
-      assert(await get("button", "Save view").isDisabled());
+      assert.equal(await toggle.isChecked(), false);
+      const field = get("textbox", "Display name");
+      await field.fill("a".repeat(25));
       assert.equal(await field.getAttribute("aria-invalid"), "true");
-      await field.fill("Example");
-      await get("button", "Save view").click();
-      await p.getByText(/Saved “Example”/).waitFor();
-      await get("button", "Reset").click();
+      for (const name of ["Introduction", "Colours", "Tokens"]) {
+        if (width === 375) await menu.click();
+        await get("link", name).click();
+        await get("heading", name).waitFor();
+        if (name === "Colours") {
+          assert.equal(await p.locator(".swatch").count(), 23);
+          const swatch = p.locator(".swatch span").first();
+          const initial = await swatch.innerText();
+          await themeSwitch.focus();
+          await p.keyboard.press("Space");
+          await p.waitForTimeout(300);
+          assert.notEqual(await swatch.innerText(), initial);
+          await themeSwitch.click();
+        }
+      }
       if (width === 375) await menu.click();
       await get("link", "Button").click();
       await p.locator("#button").waitFor();

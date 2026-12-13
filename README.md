@@ -1,6 +1,6 @@
 # Shafiul UI
 
-A private React 19 and TypeScript library for dashboards. The catalogue uses simulated prices and local state. It never connects to an exchange.
+A private React 19 and TypeScript component library with interactive documentation.
 
 [Dark preview](docs/dark.png) · [Light preview](docs/light.png) · [Interactive examples in TSX](docs/examples.tsx)
 
@@ -17,7 +17,7 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. Browse the 15 components or press Cmd/Ctrl+K to search. Each section has a live preview, the complete example source, a usage snippet and a props table. Copy a section link from the sidebar to share it. The theme switch remembers your choice. Open Dashboard example to try the components together.
+Open the local URL printed by Vite. Browse the 15 components or press Cmd/Ctrl+K to search. Each section has a live preview, the complete example source, a usage snippet and a props table. Copy a section link from the sidebar to share it. The theme switch remembers your choice. Explore Introduction, Colours and Tokens under Foundations for setup instructions and live theme values.
 
 ## Use in another project
 
@@ -65,7 +65,7 @@ See [typed props](src/index.tsx) and [working examples](docs/examples.tsx). Nati
 
 ## Why these components
 
-The dashboard already has feed status, grouping, direction toggles, market summaries and depth rows. The reusable pieces are selection, state, formatted values and proportional bars. Keep exchange subscriptions, rounding, sorting and virtualisation in the application.
+The reusable pieces are selection, state, formatted values and proportional bars. Keep exchange subscriptions, rounding, sorting and virtualisation in the application.
 
 [Carbon](https://carbondesignsystem.com/components/overview/) informed the choice of table and status patterns. [GOV.UK](https://design-system.service.gov.uk/components/) informed labelled fields and errors. [WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/) informed keyboard expectations. The optional custom Select uses a button with combobox semantics and an associated listbox. Native select, radio, dialog and details elements keep browser behaviour intact. Use a searchable input or grid when a product needs search or cell navigation.
 

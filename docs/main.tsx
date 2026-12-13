@@ -1,11 +1,10 @@
 import React, { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
-import { Dashboard } from "./Dashboard";
+import { Foundations, guides } from "./Foundations";
 import { items } from "./catalogue";
 import { Icon } from "./Icon";
 import "../src/styles.css";
 import "./site.css";
-import "./dashboard.css";
 
 function Copy({ text }: { text: string }) {
   const [status, set] = useState("");
@@ -136,16 +135,20 @@ function App() {
   );
   const [open, toggle] = useState(() => !mobile());
   const [query, filter] = useState("");
-  const [dashboard, show] = useState(location.hash === "#dashboard");
+  const [guide, show] = useState(() =>
+    guides.find((g) => g.id === location.hash.slice(1)),
+  );
+  const nextTheme = theme === "dark" ? "light" : "dark";
+  const matches = (i: { name: string }) =>
+    i.name.toLowerCase().includes(query.toLowerCase().replace(/[\s-]/g, ""));
+  const pages = guides.filter(matches);
   const [active, select] = useState(items[0]);
   const search = useRef<HTMLInputElement>(null);
   const menu = useRef<HTMLButtonElement>(null);
-  const links = items.filter((i) =>
-    i.name.toLowerCase().includes(query.toLowerCase().replace(/[\s-]/g, "")),
-  );
+  const links = items.filter(matches);
   function navigate() {
     const id = location.hash.slice(1);
-    show(id === "dashboard");
+    show(guides.find((g) => g.id === id));
     if (mobile()) toggle(false);
     requestAnimationFrame(() => {
       const target = document.getElementById(id);
@@ -182,7 +185,7 @@ function App() {
     };
   }, []);
   useEffect(() => {
-    if (dashboard) return;
+    if (guide) return;
     function track() {
       const current = items
         .filter(
@@ -196,12 +199,12 @@ function App() {
     track();
     window.addEventListener("scroll", track);
     return () => window.removeEventListener("scroll", track);
-  }, [dashboard]);
+  }, [guide]);
   useEffect(() => {
     document
       .querySelector("aside a[aria-current]")
       ?.scrollIntoView({ block: "nearest" });
-  }, [active, open, dashboard]);
+  }, [active, open, guide]);
   function follow(e: React.MouseEvent<HTMLAnchorElement>) {
     if (e.currentTarget.hash === location.hash) navigate();
     filter("");
@@ -230,26 +233,24 @@ function App() {
           <Icon name="sidebar" />
         </button>
         <div className="crumb">
-          {dashboard ? "Examples" : "Components"}
+          {guide ? "Foundations" : "Components"}
           <Icon name="right" />
-          <strong>{dashboard ? "Dashboard" : active.name}</strong>
+          <strong>{guide?.name ?? active.name}</strong>
         </div>
-        <div className="theme">
-          {["light", "dark"].map((t) => (
-            <button
-              key={t}
-              title={t + " mode"}
-              aria-label={t + " mode"}
-              aria-pressed={theme === t}
-              onClick={() => {
-                setTheme(t);
-                localStorage.setItem("theme", t);
-              }}
-            >
-              <Icon name={t === "dark" ? "moon" : "sun"} />
-            </button>
-          ))}
-        </div>
+        <button
+          className="theme"
+          role="switch"
+          aria-label="Dark mode"
+          aria-checked={theme === "dark"}
+          title={"Switch to " + nextTheme + " mode"}
+          onClick={() => {
+            setTheme(nextTheme);
+            localStorage.setItem("theme", nextTheme);
+          }}
+        >
+          <Icon name="sun" />
+          <Icon name="moon" />
+        </button>
       </header>
       {open && (
         <>
@@ -258,13 +259,13 @@ function App() {
             <div className="search">
               <Icon name="search" />
               <input
-                aria-label="Search components"
+                aria-label="Search documentation"
                 placeholder="Search..."
                 ref={search}
                 value={query}
                 onChange={(e) => filter(e.target.value)}
                 onKeyDown={(e) => {
-                  if (e.key === "Enter" && links.length)
+                  if (e.key === "Enter")
                     document.querySelector<HTMLAnchorElement>("nav a")?.click();
                 }}
               />
@@ -276,40 +277,47 @@ function App() {
                 <kbd>⌘ K</kbd>
               )}
             </div>
-            <div className="caption">
-              Components <span>{links.length}</span>
-            </div>
-            <nav aria-label="Components">
+            <nav aria-label="Documentation">
+              {pages.length > 0 && (
+                <>
+                  <div className="caption">Foundations</div>
+                  {pages.map((g) => (
+                    <a
+                      key={g.id}
+                      href={"#" + g.id}
+                      onClick={follow}
+                      aria-current={guide === g ? "page" : undefined}
+                    >
+                      <Icon name={g.id} />
+                      {g.name}
+                    </a>
+                  ))}
+                </>
+              )}
+              {links.length > 0 && (
+                <div className="caption">
+                  Components <span>{links.length}</span>
+                </div>
+              )}
               {links.map((i) => (
                 <a
                   key={i.id}
                   href={"#" + i.id}
                   onClick={follow}
-                  aria-current={
-                    !dashboard && active === i ? "location" : undefined
-                  }
+                  aria-current={!guide && active === i ? "location" : undefined}
                 >
                   <Icon name={i.id} />
                   {i.name}
                 </a>
               ))}
-              {!links.length && <p>No components found</p>}
+              {!links.length && !pages.length && <p>No results found</p>}
             </nav>
-            <a
-              className="example"
-              href="#dashboard"
-              aria-current={dashboard ? "page" : undefined}
-              onClick={follow}
-            >
-              <Icon name="dashboard" />
-              Dashboard example
-            </a>
           </aside>
         </>
       )}
       <main inert={open && mobile()}>
-        {dashboard ? (
-          <Dashboard />
+        {guide ? (
+          <Foundations guide={guide} theme={theme} />
         ) : (
           items.map((item) => <Section key={item.id} item={item} />)
         )}

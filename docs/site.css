@@ -117,20 +117,41 @@ kbd,
   width: 14px;
   color: var(--dim);
 }
-.theme {
+.site header button.theme[role="switch"] {
+  position: relative;
   margin-left: auto;
-  border-radius: 10px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  padding: 3px;
+  flex: none;
+  border-radius: 99px;
+  border: 1px solid var(--sm-control);
+  padding: 4px;
+  gap: 4px;
+  background: var(--sm-surface-raised);
+  color: var(--sm-muted);
 }
-.site .theme button[aria-pressed] {
-  padding: 6px 10px;
+.site header button.theme:hover {
+  background: var(--sm-surface-hover);
 }
-.site .theme button[aria-pressed="true"] {
-  background: var(--hover);
-  box-shadow: inset 0 0 0 1px var(--line);
-  color: var(--gold);
+.theme::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--sm-accent);
+}
+.theme[aria-checked="true"]::before {
+  transform: translateX(40px);
+}
+.theme svg {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  padding: 8px;
+}
+.theme[aria-checked="true"] svg:last-child,
+.theme[aria-checked="false"] svg:first-child {
+  color: var(--sm-on-accent);
 }
 .site aside {
   position: fixed;
@@ -215,21 +236,13 @@ aside a svg {
 aside a[aria-current] svg {
   color: inherit;
 }
-aside .example {
-  margin-top: 10px;
-  flex: none;
-  border-top: 1px solid var(--line);
-  padding-top: 6px;
-  border-radius: 0;
-}
 .site[data-open="true"] main {
   margin-left: var(--rail);
 }
 .site main {
   padding: 0 clamp(36px, 6vw, 112px);
 }
-.site section,
-.dashboard {
+.site section {
   max-width: 900px;
   margin: auto;
   padding: 52px 0 66px;
@@ -307,11 +320,11 @@ aside .example {
   font-size: 14px;
   color: var(--sub);
 }
-.stage .sm-btn {
+.stage > .sm-btn {
   font-size: 15px;
   padding-inline: 20px;
 }
-.stage .sm-btn svg {
+.stage > .sm-btn svg {
   display: block;
 }
 .stage > .sm-field,
@@ -406,20 +419,47 @@ aside .example {
 .props code {
   font-size: 13px;
 }
-.dashboard h1 {
-  margin-bottom: 32px;
-}
 @media (prefers-reduced-motion: no-preference) {
+  .theme::before {
+    transition: transform 160ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
   .site,
-  .site header,
-  .site aside,
-  .site aside a,
-  .frame,
-  .site button:not(.sm-btn, .sm-dropdown button) {
+  .site
+    :where(
+      header,
+      aside,
+      aside a,
+      svg,
+      button,
+      small,
+      kbd,
+      .search,
+      .caption,
+      .caption span,
+      .crumb,
+      strong,
+      .intro,
+      .frame,
+      .toolbar,
+      .props,
+      th,
+      td,
+      code,
+      code span,
+      .swatch,
+      .guide p,
+      .guide a,
+      section,
+      .stage,
+      .sm-scroll table,
+      .sm-metric,
+      .sm-depth,
+      .sm-dropdown ul
+    ) {
     transition:
-      background-color 0.18s,
-      color 0.18s,
-      border-color 0.18s;
+      background-color 200ms ease,
+      color 200ms ease,
+      border-color 200ms ease;
   }
 }
 @media (max-width: 760px) {
@@ -450,8 +490,7 @@ aside .example {
     margin: 0;
     padding: 0 18px;
   }
-  .site section,
-  .dashboard {
+  .site section {
     padding: 32px 0;
   }
   .site h1 {
@@ -521,5 +560,51 @@ aside .example {
   }
   .snippet code {
     font-size: 13px;
+  }
+}
+.guide p,
+.swatch span,
+.tokenRow span {
+  color: var(--sub);
+}
+.guide a {
+  color: var(--gold);
+  text-decoration: underline;
+}
+.guide pre {
+  padding: 20px;
+  overflow: auto;
+}
+.palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(192px, 100%), 1fr));
+  gap: 14px;
+}
+.swatch {
+  display: grid;
+  padding: 12px;
+  gap: 5px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 14px;
+}
+.swatch div {
+  height: 76px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+.tokenRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .swatch div {
+    transition: background-color 200ms;
   }
 }

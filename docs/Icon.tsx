@@ -19,7 +19,10 @@ const paths: Record<string, string> = {
   disclosure: "M4 5h16M4 12h8m3-1 3 3 3-3M4 19h16",
   dialog: "M3 4h18v16H3ZM14 8l4 4m0-4-4 4",
   search: "M10 3a7 7 0 1 0 .01 0M15 15l6 6",
-  dashboard: "M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z",
+  introduction: "M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15",
+  colours:
+    "M12 2a10 10 0 1 0 0 20c5 0-2-7 4-7h2c7 0 4-13-6-13ZM7 10h.4M11 6.5h.4M16 8h.4M6 15h.4",
+  tokens: "M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z",
   moon: "M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z",
   sun: "M12 7a5 5 0 1 0 .01 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4",
   sidebar: "M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2M9 3v18",
