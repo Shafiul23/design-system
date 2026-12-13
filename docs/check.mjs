@@ -20,7 +20,8 @@ try {
     });
     const get = (role, name) => p.getByRole(role, { name, exact: true });
     for (const theme of ["Dark", "Light"]) {
-      await p.getByText(theme, { exact: true }).click();
+      await get("button", theme.toLowerCase() + " mode").click();
+      await p.waitForTimeout(300);
       assert.equal(
         await p.locator(".site").getAttribute("data-theme"),
         theme.toLowerCase(),
@@ -33,7 +34,7 @@ try {
       if (process.env.PREVIEW)
         await p.screenshot({
           path: "/tmp/" + theme + width + ".png",
-          fullPage: true,
+          fullPage: false,
         });
       const violations = await p.evaluate(async () =>
         (await window.axe.run()).violations.map((v) => [
@@ -42,6 +43,41 @@ try {
         ]),
       );
       assert.deepEqual(violations, []);
+      const first = p.locator("#button");
+      await first.getByRole("button", { name: "Primary" }).click();
+      await first.getByText("Primary clicked").waitFor();
+      await first.getByRole("button", { name: "Code", exact: true }).click();
+      assert.match(
+        await first.locator(".frame").first().innerText(),
+        /export function ButtonDemo/,
+      );
+      await first.getByRole("button", { name: "Preview", exact: true }).click();
+      await first.getByText("Primary clicked").waitFor();
+      const menu = get("button", "Toggle sidebar");
+      if (width === 375) await menu.click();
+      assert.equal(await p.locator("nav a").count(), 15);
+      await get("textbox", "Search components").fill("sel");
+      assert.equal(await p.locator("nav a").count(), 1);
+      await get("link", "Select").click();
+      await p.waitForURL("**/#select");
+      const combo = get("combobox", "Email frequency");
+      await p.locator("main:not([inert])").waitFor();
+      await combo.focus();
+      await p.keyboard.press("Enter");
+      await p.keyboard.press("ArrowDown");
+      await p.keyboard.press("Enter");
+      assert.equal(await combo.innerText(), "Monthly");
+      await p.keyboard.press("Home");
+      await p.keyboard.press("Escape");
+      assert.equal(await combo.innerText(), "Monthly");
+      await p
+        .locator("#select")
+        .getByRole("button", { name: "Reset preview" })
+        .click();
+      assert.equal(await combo.innerText(), "Weekly");
+      if (width === 375) await menu.click();
+      await get("link", "Dashboard example").click();
+      await p.locator(".dashboard").waitFor();
       const trigger = get("button", "Open dialog");
       await trigger.focus();
       await p.keyboard.press("Enter");
@@ -67,6 +103,9 @@ try {
       await get("button", "Save view").click();
       await p.getByText(/Saved “Example”/).waitFor();
       await get("button", "Reset").click();
+      if (width === 375) await menu.click();
+      await get("link", "Button").click();
+      await p.locator("#button").waitFor();
       assert.deepEqual(errors, []);
       console.log(width, theme, "passed");
     }

@@ -1,0 +1,55 @@
+.dashboard .row,
+.dashboard b,
+.dashboard .token {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.dashboard .row {
+  justify-content: space-between;
+}
+.dashboard i {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+}
+.dashboard .grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 1.2rem;
+}
+.dashboard .sm-card,
+.dashboard form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  overflow-wrap: anywhere;
+}
+.dashboard h2 {
+  font-size: 1.2rem;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+.dashboard .sm-card > .sm-btn {
+  align-self: flex-start;
+}
+.dashboard .token {
+  font-size: 0.9rem;
+}
+@media (max-width: 820px) {
+  .dashboard .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dashboard .sm-card {
+    padding: 1rem;
+  }
+  .dashboard .sm-scroll :is(th, td) {
+    font-size: 0.79rem;
+    padding: 0.65rem 0.18rem;
+  }
+  .dashboard .sm-scroll .sm-badge {
+    padding: 0.2rem;
+    font-size: 0.76rem;
+  }
+}
