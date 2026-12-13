@@ -17,7 +17,7 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. Browse the 15 components or press Cmd/Ctrl+K to search. Each section has a live preview, the complete example source, a usage snippet and a props table. Copy a section link from the sidebar to share it. The theme switch remembers your choice. Explore Introduction, Colours and Tokens under Foundations for setup instructions and live theme values.
+Open the local URL printed by Vite. Browse the 16 components or press Cmd/Ctrl+K to search. Each section has a live preview, the complete example source, a usage snippet and a props table. Copy a section link from the sidebar to share it. The theme switch remembers your choice. Explore Introduction, Colours and Tokens under Foundations for setup instructions and live theme values.
 
 ## Use in another project
 
@@ -62,6 +62,7 @@ See [typed props](src/index.tsx) and [working examples](docs/examples.tsx). Nati
 | DataTable | Provide caption and semantic thead and tbody children. Set scope on headers. Wide tables scroll within a focusable region. |
 | Disclosure | Pass a title and optional detail as children. Native summary toggles with Enter or Space. |
 | Dialog | Supply trigger text, title and body children. Native modal supports Escape and restores focus to the trigger. |
+| Modal | Control visibility with open and onClose. Supply a title, form and actions for tasks that need validation before closing. |
 
 ## Why these components
 

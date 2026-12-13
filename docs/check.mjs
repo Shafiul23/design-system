@@ -57,7 +57,7 @@ try {
       await first.getByText("Primary clicked").waitFor();
       const menu = get("button", "Toggle sidebar");
       if (width === 375) await menu.click();
-      assert.equal(await p.locator("nav a").count(), 18);
+      assert.equal(await p.locator("nav a").count(), 19);
       await get("textbox", "Search documentation").fill("sel");
       assert.equal(await p.locator("nav a").count(), 1);
       await get("link", "Select").click();
@@ -82,8 +82,41 @@ try {
       await p.keyboard.press("Enter");
       await get("dialog", "Export ready").waitFor();
       await p.keyboard.press("Escape");
-      await p.locator("dialog").waitFor({ state: "hidden" });
+      await p.locator("#dialog dialog").waitFor({ state: "hidden" });
       assert(await trigger.evaluate((el) => el === document.activeElement));
+      const launch = get("button", "Open modal");
+      const modal = get("dialog", "Rename workspace");
+      const name = get("textbox", "Workspace name");
+      await launch.click();
+      await modal.waitFor();
+      assert(await modal.evaluate((el) => el.contains(document.activeElement)));
+      const close = modal.getByRole("button", { name: "Close" });
+      await close.hover();
+      await close.evaluate((button) => {
+        const box = button.getBoundingClientRect();
+        const icon = button.querySelector("svg").getBoundingClientRect();
+        for (const [axis, size] of [
+          ["x", "width"],
+          ["y", "height"],
+        ]) {
+          const offset =
+            icon[axis] + icon[size] / 2 - box[axis] - box[size] / 2;
+          if (Math.abs(offset) > 0.5)
+            throw Error("Off-centre close icon on " + axis);
+        }
+      });
+      await name.fill("Discard this");
+      await p.keyboard.press("Escape");
+      await modal.waitFor({ state: "hidden" });
+      assert(await launch.evaluate((el) => el === document.activeElement));
+      await launch.click();
+      assert.equal(await name.inputValue(), "My workspace");
+      await name.fill(" ");
+      assert(await get("button", "Save changes").isDisabled());
+      await name.fill("Studio");
+      await get("button", "Save changes").click();
+      await modal.waitFor({ state: "hidden" });
+      await p.getByText("Studio", { exact: true }).waitFor();
       await get("radio", "Day").focus();
       await p.keyboard.press("ArrowRight");
       assert(

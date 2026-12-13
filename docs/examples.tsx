@@ -15,6 +15,7 @@ import {
   DataTable,
   Disclosure,
   Dialog,
+  Modal,
 } from "../src";
 
 export function ButtonDemo() {
@@ -247,5 +248,60 @@ export function DialogDemo() {
     <Dialog trigger="Open dialog" title="Export ready">
       <p>Your report is available in Downloads for 24 hours.</p>
     </Dialog>
+  );
+}
+
+export function ModalDemo() {
+  const [open, setOpen] = useState(false);
+  const [name, setName] = useState("My workspace");
+  const [draft, setDraft] = useState(name);
+  const close = () => setOpen(false);
+  return (
+    <>
+      <strong>{name}</strong>
+      <Button
+        onClick={() => {
+          setDraft(name);
+          setOpen(true);
+        }}
+      >
+        Open modal
+      </Button>
+      <Modal open={open} onClose={close} title="Rename workspace">
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (draft.trim()) {
+              setName(draft.trim());
+              close();
+            }
+          }}
+        >
+          <TextField
+            label="Workspace name"
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            maxLength={40}
+            required
+          />
+          <div
+            style={{
+              display: "flex",
+              gap: 8,
+              justifyContent: "flex-end",
+              flexWrap: "wrap",
+              marginTop: 24,
+            }}
+          >
+            <Button variant="secondary" onClick={close}>
+              Cancel
+            </Button>
+            <Button type="submit" disabled={!draft.trim()}>
+              Save changes
+            </Button>
+          </div>
+        </form>
+      </Modal>
+    </>
   );
 }

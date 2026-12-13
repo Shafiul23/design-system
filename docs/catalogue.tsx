@@ -224,4 +224,29 @@ export const items = [
       ["children", "ReactNode", "Content above the built-in close button."],
     ],
   ),
+
+  entry(
+    "Modal",
+    "Use a controlled modal for a form or confirmation. Try renaming the workspace, then save your changes or press Escape to discard them.",
+    '<Modal open={open} onClose={() => setOpen(false)} title="Edit profile">\n  {profileForm}\n</Modal>',
+    [
+      [
+        "open",
+        "boolean",
+        "Shows the modal and keeps focus inside until it closes.",
+      ],
+      [
+        "onClose",
+        "() => void",
+        "Set open to false when the user presses Escape or activates Close.",
+      ],
+      ["title", "string", "Provides the visible heading and accessible name."],
+      [
+        "children",
+        "ReactNode",
+        "Supply the content and actions. Close after a successful save by setting open to false.",
+      ],
+    ],
+    "Modal, Button, TextField",
+  ),
 ];

@@ -17,6 +17,7 @@ const paths: Record<string, string> = {
   "depth-bar": "M3 6h18M3 12h13M3 18h7",
   "data-table": "M3 4h18v16H3ZM3 10h18M3 15h18M10 10v10",
   disclosure: "M4 5h16M4 12h8m3-1 3 3 3-3M4 19h16",
+  modal: "M2 4h20v16H2ZM6 8h12v8H6Z",
   dialog: "M3 4h18v16H3ZM14 8l4 4m0-4-4 4",
   search: "M10 3a7 7 0 1 0 .01 0M15 15l6 6",
   introduction: "M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15",
