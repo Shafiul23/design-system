@@ -21,7 +21,33 @@ try {
     const get = (role, name) => p.getByRole(role, { name, exact: true });
     for (const theme of ["Dark", "Light"]) {
       const themeSwitch = get("switch", "Dark mode");
-      if (theme === "Light") await themeSwitch.click();
+      if (theme === "Light") {
+        // Let navigation and hover feedback finish before measuring the palette.
+        await themeSwitch.hover();
+        await p.waitForTimeout(300);
+        await p.evaluate(() => {
+          window.paletteTransitions = [];
+          document.addEventListener("transitionrun", (event) => {
+            if (event.propertyName.endsWith("color"))
+              window.paletteTransitions.push([
+                event.target.tagName,
+                event.target.className,
+                event.propertyName,
+              ]);
+          });
+        });
+        await themeSwitch.click();
+        await p.locator('.site[data-theme="light"]').waitFor();
+        await p.evaluate(
+          () =>
+            new Promise((resolve) =>
+              requestAnimationFrame(() =>
+                requestAnimationFrame(() => resolve()),
+              ),
+            ),
+        );
+        assert.deepEqual(await p.evaluate(() => window.paletteTransitions), []);
+      }
       assert.equal(await themeSwitch.isChecked(), theme === "Dark");
       await p.waitForTimeout(300);
       assert.equal(

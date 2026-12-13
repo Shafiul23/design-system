@@ -431,48 +431,18 @@ aside a[aria-current] svg {
 .props code {
   font-size: 13px;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .theme::before {
-    transition: transform 160ms cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  .site,
-  .site
-    :where(
-      header,
-      aside,
-      aside a,
-      svg,
-      button,
-      small,
-      kbd,
-      .search,
-      .caption,
-      .caption span,
-      .crumb,
-      strong,
-      .intro,
-      .frame,
-      .toolbar,
-      .props,
-      th,
-      td,
-      code,
-      code span,
-      .swatch,
-      .guide p,
-      .guide a,
-      section,
-      .stage,
-      .sm-scroll table,
-      .sm-metric,
-      .sm-depth,
-      .sm-dropdown ul
-    ) {
-    transition:
-      background-color 200ms ease,
-      color 200ms ease,
-      border-color 200ms ease;
-  }
+/* Commit the new palette in one style pass, then fade the page once. */
+.applying-theme .site,
+.applying-theme .site *,
+.applying-theme .site *::before,
+.applying-theme .site *::after {
+  transition: none !important;
+}
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: ease;
 }
 @media (max-width: 760px) {
   .site {
@@ -614,11 +584,6 @@ aside a[aria-current] svg {
   justify-content: space-between;
   border-bottom: 1px solid var(--line);
   padding: 14px 0;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .swatch div {
-    transition: background-color 200ms;
-  }
 }
 .usage-note {
   color: var(--sub);

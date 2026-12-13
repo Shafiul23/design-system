@@ -1,6 +1,7 @@
 import { Button, TextField, Select, Switch } from "../src";
 import { guidance, categories } from "./guidance";
 import React, { useState, useEffect, useRef } from "react";
+import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { Foundations, guides } from "./Foundations";
 import { items } from "./catalogue";
@@ -230,6 +231,28 @@ function App() {
     guides.find((g) => g.id === location.hash.slice(1)),
   );
   const nextTheme = theme === "dark" ? "light" : "dark";
+  function switchTheme() {
+    const apply = () => {
+      const root = document.documentElement;
+      root.classList.add("applying-theme");
+      try {
+        flushSync(() => setTheme(nextTheme));
+        // Resolve inherited colours before restoring component transitions.
+        void root.offsetWidth;
+      } finally {
+        root.classList.remove("applying-theme");
+      }
+      localStorage.setItem("theme", nextTheme);
+    };
+    if (
+      document.startViewTransition &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      document.startViewTransition(apply);
+    } else {
+      apply();
+    }
+  }
   const matches = (i: { name: string }) =>
     i.name
       .toLowerCase()
@@ -337,10 +360,7 @@ function App() {
           aria-label="Dark mode"
           aria-checked={theme === "dark"}
           title={"Switch to " + nextTheme + " mode"}
-          onClick={() => {
-            setTheme(nextTheme);
-            localStorage.setItem("theme", nextTheme);
-          }}
+          onClick={switchTheme}
         >
           <Icon name="sun" />
           <Icon name="moon" />
