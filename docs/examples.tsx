@@ -1,5 +1,16 @@
 import React, { useState } from "react";
 import {
+  CardHeader,
+  CardBody,
+  CardFooter,
+  ButtonLink,
+  Link,
+  ThemeSwitch,
+  Tooltip,
+  Popover,
+  Spinner,
+  Toast,
+  EmptyState,
   Button,
   IconButton,
   TextField,
@@ -89,6 +100,7 @@ export function SelectDemo() {
   const [value, setValue] = useState("weekly");
   return (
     <Select
+      labelPlacement="inline"
       label="Email frequency"
       value={value}
       onValueChange={setValue}
@@ -136,14 +148,18 @@ export function CardDemo() {
   const [joined, setJoined] = useState(false);
   return (
     <Card>
-      <strong>Weekly digest</strong>
-      <p>Get a summary of your activity every Monday.</p>
-      <Button
-        onClick={() => setJoined(!joined)}
-        variant={joined ? "secondary" : "primary"}
-      >
-        {joined ? "Unsubscribe" : "Subscribe"}
-      </Button>
+      <CardHeader>
+        <strong>Weekly digest</strong>
+      </CardHeader>
+      <CardBody>Get a summary of your activity every Monday.</CardBody>
+      <CardFooter>
+        <Button
+          onClick={() => setJoined(!joined)}
+          variant={joined ? "secondary" : "primary"}
+        >
+          {joined ? "Unsubscribe" : "Subscribe"}
+        </Button>
+      </CardFooter>
     </Card>
   );
 }
@@ -152,9 +168,13 @@ export function BadgeDemo() {
   const [live, setLive] = useState(false);
   return (
     <>
-      <Badge>Draft</Badge>
-      <Badge tone="warning">Pending</Badge>
-      <Badge tone={live ? "positive" : "negative"}>
+      <Badge variant="outlined" size="small">
+        Draft
+      </Badge>
+      <Badge variant="solid" tone="warning">
+        Pending
+      </Badge>
+      <Badge indicator tone={live ? "positive" : "negative"}>
         {live ? "Online" : "Offline"}
       </Badge>
       <Button variant="secondary" onClick={() => setLive(!live)}>
@@ -462,7 +482,7 @@ export function SkeletonDemo() {
             <Skeleton shape="circle" height={48} />
             <div style={{ display: "grid", flex: 1, gap: 8 }}>
               <Skeleton width="55%" />
-              <Skeleton width="85%" />
+              <Skeleton lines={2} animation="pulse" />
             </div>
           </>
         ) : (
@@ -480,5 +500,79 @@ export function SkeletonDemo() {
         {loading ? "Show content" : "Show placeholder"}
       </Button>
     </div>
+  );
+}
+
+export function ButtonLinkDemo() {
+  return (
+    <ButtonLink href="#card" shape="pill" trailingIcon="→">
+      Explore cards
+    </ButtonLink>
+  );
+}
+
+export function LinkDemo() {
+  return <Link href="#button">Browse button variants</Link>;
+}
+
+export function ThemeSwitchDemo() {
+  const [theme, set] = useState<"dark" | "light">("light");
+  const toggleTheme = () => set(theme === "light" ? "dark" : "light");
+  return (
+    <ThemeSwitch
+      theme={theme}
+      onToggle={toggleTheme}
+      label="Preview dark mode"
+    />
+  );
+}
+
+export function TooltipDemo() {
+  return (
+    <Tooltip content="Keep a local copy" delay={250}>
+      <Button variant="secondary">Download copy</Button>
+    </Tooltip>
+  );
+}
+
+export function PopoverDemo() {
+  return (
+    <Popover
+      label="Sharing details"
+      trigger={<Button variant="secondary">Who can view?</Button>}
+    >
+      <strong>Only invited members</strong>
+      <p>People need an invitation to open this workspace.</p>
+      <Link href="#link">View link options</Link>
+    </Popover>
+  );
+}
+
+export function SpinnerDemo() {
+  return <Spinner label="Loading files" size="large" />;
+}
+
+export function ToastDemo() {
+  const [visible, set] = useState(false);
+  return visible ? (
+    <Toast tone="positive" onDismiss={() => set(false)}>
+      Preferences saved
+    </Toast>
+  ) : (
+    <Button onClick={() => set(true)}>Save preferences</Button>
+  );
+}
+
+export function EmptyStateDemo() {
+  const [saved, set] = useState(false);
+  return saved ? (
+    <Button onClick={() => set(false)}>Clear saved items</Button>
+  ) : (
+    <EmptyState
+      title="No saved items"
+      action={<Button onClick={() => set(true)}>Save first item</Button>}
+    >
+      Save an item to find it here later.
+    </EmptyState>
   );
 }

@@ -10,7 +10,10 @@ const executablePath = process.env.CHROME_PATH;
 const browser = await chromium.launch({ executablePath });
 try {
   for (const width of [375, 1280]) {
-    const p = await browser.newPage({ viewport: { width, height: 940 } });
+    const context = await browser.newContext({
+      viewport: { width, height: 940 },
+    });
+    const p = await context.newPage();
     p.setDefaultTimeout(4000);
     const errors = [];
     p.on("pageerror", (e) => errors.push(e.message));
@@ -22,7 +25,7 @@ try {
     for (const theme of ["Dark", "Light"]) {
       const menu = get("button", "Toggle sidebar");
       if (width === 375) {
-        assert.equal(await p.locator("header .theme").count(), 0);
+        assert.equal(await p.locator("header .sm-theme").count(), 0);
         await menu.click();
         const footer = p.locator("aside .appearance");
         await footer.waitFor();
@@ -32,6 +35,7 @@ try {
         });
         assert.deepEqual(await footer.boundingBox(), before);
       }
+      assert.equal(await p.locator("aside nav a path:not([d])").count(), 0);
       const themeSwitch = get("switch", "Dark mode");
       if (theme === "Light") {
         // Let navigation and hover feedback finish before measuring the palette.
@@ -85,6 +89,61 @@ try {
       );
       assert.deepEqual(violations, []);
       const first = p.locator("#button");
+      const themeDemo = get("switch", "Preview dark mode");
+      const stage = await p.locator("#theme-switch .stage").boundingBox();
+      const themeBox = await themeDemo.boundingBox();
+      assert(Math.abs(themeBox.x + themeBox.width / 2 - stage.x - stage.width / 2) < 1);
+      await themeDemo.click();
+      assert.equal(await themeDemo.isChecked(), true);
+      await themeDemo.click();
+      assert.equal(
+        await get("link", "Explore cards").getAttribute("href"),
+        "#card",
+      );
+      const url = p.url();
+      async function checkPreviewLink(link) {
+        await link.click();
+        const feedback = p.locator(".preview-feedback");
+        await feedback.waitFor();
+        assert.equal(p.url(), url);
+        await feedback.getByRole("button").click();
+      }
+      for (const link of await p.locator(".stage a").all()) {
+        await checkPreviewLink(link);
+      }
+      const hint = get("button", "Download copy");
+      await hint.hover();
+      const tooltip = p.getByRole("tooltip");
+      await tooltip.waitFor();
+      assert.equal(
+        await hint.getAttribute("aria-describedby"),
+        await tooltip.getAttribute("id"),
+      );
+      await p.keyboard.press("Escape");
+      await tooltip.waitFor({ state: "hidden" });
+      await p.mouse.move(1, 1);
+      await hint.focus();
+      await p.keyboard.press("Shift+Tab");
+      await p.keyboard.press("Tab");
+      await tooltip.waitFor();
+      await p.keyboard.press("Escape");
+      const sharing = get("button", "Who can view?");
+      await sharing.click();
+      const panel = get("dialog", "Sharing details");
+      await panel.waitFor();
+      await panel.getByRole("link").click();
+      await p.locator(".preview-feedback").waitFor();
+      assert.equal(p.url(), url);
+      const box = await panel.boundingBox();
+      assert(box.x >= 0 && box.x + box.width <= width);
+      await p.keyboard.press("Escape");
+      await panel.waitFor({ state: "hidden" });
+      assert(await sharing.evaluate((el) => el === document.activeElement));
+      await p.locator(".preview-feedback button").click();
+      await get("button", "Save preferences").click();
+      await get("button", "Dismiss notification").click();
+      await get("button", "Save first item").click();
+      await get("button", "Clear saved items").click();
       await first.getByRole("button", { name: "Primary" }).click();
       await first.getByText("Primary clicked").waitFor();
       await first.getByRole("button", { name: "Code", exact: true }).click();
@@ -110,7 +169,7 @@ try {
       await first.getByRole("button", { name: "Reset preview" }).click();
       assert.equal(await play.getAttribute("open"), null);
       if (width === 375) await menu.click();
-      assert.equal(await p.locator("aside nav a").count(), 30);
+      assert.equal(await p.locator("aside nav a").count(), 38);
       await get("textbox", "Search documentation").fill("sel");
       assert.equal(await p.locator("aside nav a").count(), 1);
       await p.keyboard.press("ArrowDown");
@@ -277,7 +336,13 @@ try {
       assert.deepEqual(errors, []);
       console.log(width, theme, "passed");
     }
-    await p.close();
+    const sibling = await p.context().newPage();
+    await sibling.goto(app.resolvedUrls.local[0]);
+    await sibling.locator('.site[data-theme="light"]').waitFor();
+    await sibling.evaluate(() => localStorage.setItem("theme", "dark"));
+    await p.locator('.site[data-theme="dark"]').waitFor();
+    await sibling.close();
+    await context.close();
   }
 } finally {
   await browser.close();

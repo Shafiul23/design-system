@@ -1,5 +1,14 @@
 import { version } from "../package.json";
-import { Button, TextField, Select, Switch } from "../src";
+import {
+  useTheme,
+  ThemeSwitch,
+  Toast,
+  initTheme,
+  Button,
+  TextField,
+  Select,
+  Switch,
+} from "../src";
 import { guidance, categories } from "./guidance";
 import React, { useState, useEffect, useRef } from "react";
 import { flushSync } from "react-dom";
@@ -155,7 +164,8 @@ function Section({ item }: { item: (typeof items)[number] }) {
   const { id, name, description, Demo, props, code, usage } = item;
   const [mode, set] = useState("Preview");
   const [key, reset] = useState(0);
-  const snippet = "import { " + name + ' } from "@shafiul23/atoms";\n\n' + usage;
+  const snippet =
+    "import { " + name + ' } from "@shafiul23/atoms";\n\n' + usage;
   return (
     <section id={id} aria-label={name}>
       <h1>{name}</h1>
@@ -222,29 +232,28 @@ function Section({ item }: { item: (typeof items)[number] }) {
 }
 
 const mobile = () => matchMedia("(max-width:760px)").matches;
+const appearance = { storageKey: "theme", defaultTheme: "dark" } as const;
+initTheme(appearance);
 function App() {
-  const [theme, setTheme] = useState(
-    () => localStorage.getItem("theme") || "dark",
-  );
+  const { theme, toggleTheme } = useTheme(appearance);
   const [isMobile, setIsMobile] = useState(mobile);
   const [open, toggle] = useState(!isMobile);
   const [query, filter] = useState("");
   const [guide, show] = useState(() =>
     guides.find((g) => g.id === location.hash.slice(1)),
   );
-  const nextTheme = theme === "dark" ? "light" : "dark";
+
   function switchTheme() {
     const apply = () => {
       const root = document.documentElement;
       root.classList.add("applying-theme");
       try {
-        flushSync(() => setTheme(nextTheme));
+        flushSync(toggleTheme);
         // Resolve inherited colours before restoring component transitions.
         void root.offsetWidth;
       } finally {
         root.classList.remove("applying-theme");
       }
-      localStorage.setItem("theme", nextTheme);
     };
     if (
       document.startViewTransition &&
@@ -331,19 +340,16 @@ function App() {
     if (e.currentTarget.hash === location.hash) navigate();
     filter("");
   }
-  const themeSwitch = (
-    <button
-      className="theme"
-      role="switch"
-      aria-label="Dark mode"
-      aria-checked={theme === "dark"}
-      title={"Switch to " + nextTheme + " mode"}
-      onClick={switchTheme}
-    >
-      <Icon name="sun" />
-      <Icon name="moon" />
-    </button>
-  );
+  const [feedback, setFeedback] = useState<{ label: string; id: number }>();
+  function previewLink(event: React.MouseEvent) {
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest("a[href]");
+    if (!link) return;
+    event.preventDefault();
+    setFeedback({ label: link.textContent?.trim() || "Link", id: event.timeStamp });
+  }
+
+  const themeSwitch = <ThemeSwitch theme={theme} onToggle={switchTheme} />;
   return (
     <div className="site" data-theme={theme} data-open={open}>
       <header>
@@ -478,11 +484,22 @@ function App() {
           </aside>
         </>
       )}
-      <main inert={open && isMobile}>
+      <main
+        inert={open && isMobile}
+        onClick={guide ? undefined : previewLink}
+        onAuxClick={guide ? undefined : previewLink}
+      >
         {guide ? (
           <Foundations guide={guide} theme={theme} />
         ) : (
           items.map((item) => <Section key={item.id} item={item} />)
+        )}
+        {!guide && feedback && (
+          <div className="preview-feedback">
+            <Toast key={feedback.id} duration={3000} onDismiss={() => setFeedback(undefined)}>
+              Preview only. “{feedback.label}” won’t open a new page.
+            </Toast>
+          </div>
         )}
       </main>
     </div>

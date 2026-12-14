@@ -8,13 +8,65 @@ import {
 } from "react";
 type Tone = "neutral" | "positive" | "negative" | "warning";
 type Content = { children: ReactNode };
-export type ButtonProps = ComponentProps<"button"> & {
+type Appearance = {
+  leadingIcon?: ReactNode;
+  trailingIcon?: ReactNode;
+  shape?: "rounded" | "pill";
+  radius?: string | number;
+
   variant?: "primary" | "secondary" | "quiet";
   size?: "small" | "medium" | "large";
-  loading?: boolean;
+
   fullWidth?: boolean;
 };
+export type ButtonProps = ComponentProps<"button"> &
+  Appearance & { loading?: boolean };
+function icon(node: ReactNode) {
+  return node != null ? (
+    <span className="sm-icon" aria-hidden>
+      {node}
+    </span>
+  ) : null;
+}
+type Anchor = ComponentProps<"a"> & { href: string };
+export function Link({ className = "", ...props }: Anchor) {
+  return <a className={"sm-link " + className} {...props} />;
+}
+export function ButtonLink({
+  className = "",
+  leadingIcon,
+  trailingIcon,
+  shape,
+  radius,
+  style,
+  variant = "primary",
+  size = "medium",
+  fullWidth,
+  children,
+  ...props
+}: Anchor & Appearance) {
+  return (
+    <a
+      {...props}
+      className={"sm-btn " + className}
+      style={{ borderRadius: radius, ...style }}
+      data-shape={shape}
+      data-variant={variant}
+      data-size={size}
+      data-full-width={fullWidth || undefined}
+    >
+      {icon(leadingIcon)}
+      {children}
+      {icon(trailingIcon)}
+    </a>
+  );
+}
 export function Button({
+  leadingIcon,
+  trailingIcon,
+  shape,
+  radius,
+  style,
   size = "medium",
   loading = false,
   fullWidth = false,
@@ -28,6 +80,8 @@ export function Button({
     <button
       type="button"
       className={"sm-btn " + className}
+      style={{ borderRadius: radius, ...style }}
+      data-shape={shape}
       data-variant={variant}
       data-size={size}
       data-full-width={fullWidth || undefined}
@@ -36,7 +90,9 @@ export function Button({
       aria-busy={loading || props["aria-busy"]}
     >
       {loading && <span aria-hidden className="sm-spinner" />}
+      {!loading && icon(leadingIcon)}
       {children}
+      {icon(trailingIcon)}
     </button>
   );
 }
@@ -70,8 +126,8 @@ function useField({
         undefined,
       "aria-invalid": error ? true : undefined,
     },
-    wrap: (input: ReactNode) => (
-      <div className="sm-field">
+    wrap: (input: ReactNode, placement?: string) => (
+      <div className="sm-field" data-placement={placement}>
         <label htmlFor={key}>{label}</label>
         {input}
         {(error || hint) && (
@@ -89,15 +145,17 @@ export function TextField(props: Field & ComponentProps<"input">) {
   return field.wrap(<input {...rest} {...field.attrs} />);
 }
 export function Select(
-  props: Field & (ComponentProps<"select"> | DropdownProps),
+  props: Field & { labelPlacement?: "inline" | "stacked" } & (
+      ComponentProps<"select"> | DropdownProps
+    ),
 ) {
   const field = useField(props);
   if ("options" in props) {
-    const { label, hint, error, ...rest } = props;
-    return field.wrap(<Dropdown {...rest} {...field.attrs} />);
+    const { labelPlacement, label, hint, error, ...rest } = props;
+    return field.wrap(<Dropdown {...rest} {...field.attrs} />, labelPlacement);
   }
-  const { label, hint, error, ...rest } = props;
-  return field.wrap(<select {...rest} {...field.attrs} />);
+  const { labelPlacement, label, hint, error, ...rest } = props;
+  return field.wrap(<select {...rest} {...field.attrs} />, labelPlacement);
 }
 type Choice = Omit<ComponentProps<"input">, "type" | "children"> & {
   label: string;
@@ -147,12 +205,44 @@ export function SegmentedControl({
 export function Card({ className = "", ...props }: ComponentProps<"div">) {
   return <div className={"sm-card " + className} {...props} />;
 }
+export function CardHeader({
+  className = "",
+  ...props
+}: ComponentProps<"div">) {
+  return <div className={"sm-card-header " + className} {...props} />;
+}
+export function CardBody({ className = "", ...props }: ComponentProps<"div">) {
+  return <div className={"sm-card-body " + className} {...props} />;
+}
+export function CardFooter({
+  className = "",
+  ...props
+}: ComponentProps<"div">) {
+  return <div className={"sm-card-footer " + className} {...props} />;
+}
 export function Badge({
+  indicator,
+  leadingIcon,
+  size = "medium",
+  variant = "subtle",
   children,
   tone = "neutral",
-}: Content & { tone?: Tone }) {
+}: Content & {
+  tone?: Tone;
+  indicator?: boolean;
+  leadingIcon?: ReactNode;
+  size?: "small" | "medium";
+  variant?: "subtle" | "solid" | "outlined";
+}) {
   return (
-    <span className="sm-badge" data-tone={tone}>
+    <span
+      className="sm-badge"
+      data-tone={tone}
+      data-size={size}
+      data-variant={variant}
+    >
+      {indicator && <span className="sm-dot" aria-hidden />}
+      {icon(leadingIcon)}
       {children}
     </span>
   );
@@ -319,3 +409,7 @@ export function TextArea(props: TextAreaProps) {
   const { label, hint, error, ...rest } = props;
   return field.wrap(<textarea rows={4} {...rest} {...field.attrs} />);
 }
+
+export * from "./Theme.js";
+export * from "./Feedback.js";
+export * from "./Overlays.js";

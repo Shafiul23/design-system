@@ -239,17 +239,35 @@ export function Breadcrumbs({
 export type SkeletonProps = {
   width?: number | string;
   height?: number | string;
+  lines?: number;
+  animation?: "shimmer" | "pulse" | "none";
   shape?: "circle" | "line" | "block";
 };
 export function Skeleton({
   width = "100%",
   height = "1em",
   shape = "line",
+  lines = 1,
+  animation = "shimmer",
 }: SkeletonProps) {
+  if (shape === "line" && Number.isFinite(lines) && lines >= 2)
+    return (
+      <span aria-hidden className="sm-lines" style={{ width }}>
+        {Array.from({ length: Math.floor(lines) }, (_, i) => (
+          <Skeleton
+            key={i}
+            height={height}
+            animation={animation}
+            width={i === Math.floor(lines) - 1 ? "68%" : "100%"}
+          />
+        ))}
+      </span>
+    );
   return (
     <span
       aria-hidden
       className="sm-skeleton"
+      data-animation={animation}
       data-shape={shape}
       style={{ width: shape === "circle" ? height : width, height }}
     />
