@@ -132,6 +132,13 @@ kbd,
   width: 14px;
   color: var(--dim);
 }
+.preview-feedback {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  max-width: calc(100% - 40px);
+  z-index: 10;
+}
 .site :is(header, .appearance) > .sm-theme {
   margin-left: auto;
   flex: none;

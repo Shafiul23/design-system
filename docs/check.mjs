@@ -100,6 +100,17 @@ try {
         await get("link", "Explore cards").getAttribute("href"),
         "#card",
       );
+      const url = p.url();
+      async function checkPreviewLink(link) {
+        await link.click();
+        const feedback = p.locator(".preview-feedback");
+        await feedback.waitFor();
+        assert.equal(p.url(), url);
+        await feedback.getByRole("button").click();
+      }
+      for (const link of await p.locator(".stage a").all()) {
+        await checkPreviewLink(link);
+      }
       const hint = get("button", "Download copy");
       await hint.hover();
       const tooltip = p.getByRole("tooltip");
@@ -120,11 +131,15 @@ try {
       await sharing.click();
       const panel = get("dialog", "Sharing details");
       await panel.waitFor();
+      await panel.getByRole("link").click();
+      await p.locator(".preview-feedback").waitFor();
+      assert.equal(p.url(), url);
       const box = await panel.boundingBox();
       assert(box.x >= 0 && box.x + box.width <= width);
       await p.keyboard.press("Escape");
       await panel.waitFor({ state: "hidden" });
       assert(await sharing.evaluate((el) => el === document.activeElement));
+      await p.locator(".preview-feedback button").click();
       await get("button", "Save preferences").click();
       await get("button", "Dismiss notification").click();
       await get("button", "Save first item").click();
