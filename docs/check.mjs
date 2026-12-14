@@ -20,6 +20,18 @@ try {
     });
     const get = (role, name) => p.getByRole(role, { name, exact: true });
     for (const theme of ["Dark", "Light"]) {
+      const menu = get("button", "Toggle sidebar");
+      if (width === 375) {
+        assert.equal(await p.locator("header .theme").count(), 0);
+        await menu.click();
+        const footer = p.locator("aside .appearance");
+        await footer.waitFor();
+        const before = await footer.boundingBox();
+        await p.locator("aside nav").evaluate((nav) => {
+          nav.scrollTop = nav.scrollHeight;
+        });
+        assert.deepEqual(await footer.boundingBox(), before);
+      }
       const themeSwitch = get("switch", "Dark mode");
       if (theme === "Light") {
         // Let navigation and hover feedback finish before measuring the palette.
@@ -49,6 +61,7 @@ try {
         assert.deepEqual(await p.evaluate(() => window.paletteTransitions), []);
       }
       assert.equal(await themeSwitch.isChecked(), theme === "Dark");
+      if (width === 375) await menu.click();
       await p.waitForTimeout(300);
       assert.equal(
         await p.locator(".site").getAttribute("data-theme"),
@@ -96,7 +109,6 @@ try {
       );
       await first.getByRole("button", { name: "Reset preview" }).click();
       assert.equal(await play.getAttribute("open"), null);
-      const menu = get("button", "Toggle sidebar");
       if (width === 375) await menu.click();
       assert.equal(await p.locator("aside nav a").count(), 30);
       await get("textbox", "Search documentation").fill("sel");
@@ -250,11 +262,13 @@ try {
           assert.equal(await p.locator(".swatch").count(), 23);
           const swatch = p.locator(".swatch span").first();
           const initial = await swatch.innerText();
+          if (width === 375) await menu.click();
           await themeSwitch.focus();
           await p.keyboard.press("Space");
           await p.waitForTimeout(300);
           assert.notEqual(await swatch.innerText(), initial);
           await themeSwitch.click();
+          if (width === 375) await menu.click();
         }
       }
       if (width === 375) await menu.click();

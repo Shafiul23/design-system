@@ -226,7 +226,8 @@ function App() {
   const [theme, setTheme] = useState(
     () => localStorage.getItem("theme") || "dark",
   );
-  const [open, toggle] = useState(() => !mobile());
+  const [isMobile, setIsMobile] = useState(mobile);
+  const [open, toggle] = useState(!isMobile);
   const [query, filter] = useState("");
   const [guide, show] = useState(() =>
     guides.find((g) => g.id === location.hash.slice(1)),
@@ -291,7 +292,10 @@ function App() {
       }
     }
     const breakpoint = matchMedia("(max-width:760px)");
-    const resize = () => toggle(!breakpoint.matches);
+    const resize = () => {
+      setIsMobile(breakpoint.matches);
+      toggle(!breakpoint.matches);
+    };
     breakpoint.addEventListener("change", resize);
     navigate();
     window.addEventListener("hashchange", navigate);
@@ -327,6 +331,19 @@ function App() {
     if (e.currentTarget.hash === location.hash) navigate();
     filter("");
   }
+  const themeSwitch = (
+    <button
+      className="theme"
+      role="switch"
+      aria-label="Dark mode"
+      aria-checked={theme === "dark"}
+      title={"Switch to " + nextTheme + " mode"}
+      onClick={switchTheme}
+    >
+      <Icon name="sun" />
+      <Icon name="moon" />
+    </button>
+  );
   return (
     <div className="site" data-theme={theme} data-open={open}>
       <header>
@@ -355,17 +372,7 @@ function App() {
           <Icon name="right" />
           <strong>{guide?.name ?? active.name}</strong>
         </div>
-        <button
-          className="theme"
-          role="switch"
-          aria-label="Dark mode"
-          aria-checked={theme === "dark"}
-          title={"Switch to " + nextTheme + " mode"}
-          onClick={switchTheme}
-        >
-          <Icon name="sun" />
-          <Icon name="moon" />
-        </button>
+        {!isMobile && themeSwitch}
       </header>
       {open && (
         <>
@@ -462,10 +469,16 @@ function App() {
               })}
               {!links.length && !pages.length && <p>No results found</p>}
             </nav>
+            {isMobile && (
+              <div className="appearance">
+                Appearance
+                {themeSwitch}
+              </div>
+            )}
           </aside>
         </>
       )}
-      <main inert={open && mobile()}>
+      <main inert={open && isMobile}>
         {guide ? (
           <Foundations guide={guide} theme={theme} />
         ) : (

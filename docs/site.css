@@ -129,7 +129,7 @@ kbd,
   width: 14px;
   color: var(--dim);
 }
-.site header button.theme[role="switch"] {
+.site button.theme[role="switch"] {
   position: relative;
   margin-left: auto;
   flex: none;
@@ -140,7 +140,7 @@ kbd,
   background: var(--sm-surface-raised);
   color: var(--sm-muted);
 }
-.site header button.theme:hover {
+.site button.theme:hover {
   background: var(--sm-surface-hover);
 }
 .theme::before {
@@ -454,6 +454,7 @@ aside a[aria-current] svg {
   }
   .brand {
     width: auto;
+    margin-left: auto;
     padding: 0;
     font-size: 17px;
     gap: 7px;
@@ -481,6 +482,16 @@ aside a[aria-current] svg {
   .intro {
     font-size: 16px;
     margin-bottom: 24px;
+  }
+  .appearance {
+    display: flex;
+    align-items: center;
+    flex: none;
+    margin-top: 10px;
+    padding: 12px 4px env(safe-area-inset-bottom) 12px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    font-weight: 550;
   }
   .shade {
     position: fixed;
