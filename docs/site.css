@@ -132,7 +132,7 @@ kbd,
   width: 14px;
   color: var(--dim);
 }
-.site .sm-theme {
+.site :is(header, .appearance) > .sm-theme {
   margin-left: auto;
   flex: none;
 }

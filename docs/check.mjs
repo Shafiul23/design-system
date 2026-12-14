@@ -90,6 +90,9 @@ try {
       assert.deepEqual(violations, []);
       const first = p.locator("#button");
       const themeDemo = get("switch", "Preview dark mode");
+      const stage = await p.locator("#theme-switch .stage").boundingBox();
+      const themeBox = await themeDemo.boundingBox();
+      assert(Math.abs(themeBox.x + themeBox.width / 2 - stage.x - stage.width / 2) < 1);
       await themeDemo.click();
       assert.equal(await themeDemo.isChecked(), true);
       await themeDemo.click();
