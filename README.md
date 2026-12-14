@@ -2,11 +2,11 @@
 
 My personal library of reusable UI components, built with React 19 and TypeScript.
 
-[Dark preview](docs/dark.png) · [Light preview](docs/light.png) · [Interactive examples in TSX](docs/examples.tsx)
+[Dark preview](https://raw.githubusercontent.com/Shafiul23/design-system/main/docs/dark.png) · [Light preview](https://raw.githubusercontent.com/Shafiul23/design-system/main/docs/light.png) · [Interactive examples in TSX](https://github.com/Shafiul23/design-system/blob/main/docs/examples.tsx)
 
 | Dark | Light |
 | --- | --- |
-| ![Component documentation in dark mode](docs/dark.png) | ![Component documentation in light mode](docs/light.png) |
+| ![Component documentation in dark mode](https://raw.githubusercontent.com/Shafiul23/design-system/main/docs/dark.png) | ![Component documentation in light mode](https://raw.githubusercontent.com/Shafiul23/design-system/main/docs/light.png) |
 
 ## Run locally
 
@@ -21,7 +21,7 @@ Open the local URL printed by Vite. Browse the 26 components or press Cmd/Ctrl+K
 
 ## Use in another project
 
-Run `npm pack` here. Install the resulting tarball from your React 19 app with `npm install ../atoms/shafiul-atoms-0.2.0.tgz`, adjusting the relative path. No registry publication is required. Import the stylesheet once.
+After the first public release, run `npm install @shafiul/atoms` in a React 19 app. For local testing, run `npm pack` here and install the resulting .tgz in your app. Import the stylesheet once.
 
 ```tsx
 import '@shafiul/atoms/styles.css'
@@ -43,7 +43,7 @@ The default theme is dark. Set `data-theme="light"` or `data-theme="dark"` on th
 
 ## Component guide
 
-See [typed props](src/index.tsx) and [working examples](docs/examples.tsx). Native controls accept React event handlers.
+See [typed props](https://github.com/Shafiul23/design-system/blob/main/src/index.tsx) and [working examples](https://github.com/Shafiul23/design-system/blob/main/docs/examples.tsx). Native controls accept React event handlers.
 
 | Component | Use |
 | --- | --- |

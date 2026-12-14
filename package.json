@@ -1,7 +1,6 @@
 {
   "name": "@shafiul/atoms",
   "version": "0.2.0",
-  "private": true,
   "type": "module",
   "files": [
     "dist",
@@ -20,7 +19,7 @@
     "build": "tsc && tsc -p tsconfig.docs.json && vite build --outDir site",
     "test": "node docs/check.mjs",
     "check": "npm run build && npm test",
-    "prepack": "tsc"
+    "prepack": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc"
   },
   "peerDependencies": {
     "react": "^19.0.0",
@@ -36,5 +35,16 @@
     "react-dom": "^19.3.1",
     "typescript": "5.9",
     "vite": "^7.3.8"
-  }
+  },
+  "description": "Accessible React 19 components and CSS theme tokens for light and dark interfaces",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Shafiul23/design-system.git"
+  },
+  "homepage": "https://atoms.shafiul.dev",
+  "publishConfig": {
+    "access": "public"
+  },
+  "types": "./dist/index.d.ts"
 }
