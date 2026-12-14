@@ -1,5 +1,13 @@
 import React from "react";
 const paths: Record<string, string> = {
+  "button-link": "M5 5h14q3 0 3 3v8q0 3-3 3H5q-3 0-3-3V8q0-3 3-3M7 12h10m-4-4 4 4-4 4",
+  "theme-switch": "M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18ZM12 3v18M12 7h7M12 12h9M12 17h7",
+  link: "M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2",
+  "empty-state": "M2 13l4-8h12l4 8v6H2ZM2 13h6l2 3h4l2-3h6",
+  toast: "M4 7h16q2 0 2 2v8q0 2-2 2H4q-2 0-2-2V9q0-2 2-2M5 13l2 2 3-4m3 2h6M7 3h10",
+  spinner: "M12 3a9 9 0 1 1-9 9M4 8l.5-1M7 4.5l1-.5",
+  popover: "M3 3h18v12h-6l-3 3-3-3H3ZM7 7h10M7 11h6M9 22h6",
+  tooltip: "M5 3h14q3 0 3 3v7q0 3-3 3h-4l-3 4-3-4H5q-3 0-3-3V6q0-3 3-3M12 7v.1M12 10v3",
   button:
     "M10 17H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v5m-10-2 3 10 2-4 4-2Z",
   "icon-button":

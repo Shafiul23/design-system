@@ -35,6 +35,7 @@ try {
         });
         assert.deepEqual(await footer.boundingBox(), before);
       }
+      assert.equal(await p.locator("aside nav a path:not([d])").count(), 0);
       const themeSwitch = get("switch", "Dark mode");
       if (theme === "Light") {
         // Let navigation and hover feedback finish before measuring the palette.
