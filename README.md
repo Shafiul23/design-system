@@ -17,7 +17,7 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. Browse the 26 components or press Cmd/Ctrl+K to search. Each section has a live preview, the complete example source, a usage snippet and a props table. Copy a section link from the sidebar to share it. The theme switch remembers your choice. Explore Introduction, Colours and Tokens under Foundations for setup instructions and live theme values.
+Open the local URL printed by Vite. Browse the 34 components or press Cmd/Ctrl+K to search. Each section has a live preview, the complete example source, a usage snippet and a props table. Copy a section link from the sidebar to share it. The theme switch remembers your choice. Explore Introduction, Colours and Tokens under Foundations for setup instructions and live theme values.
 
 ## Use in another project
 
@@ -41,21 +41,49 @@ export function Quote({ refresh }: { refresh: () => void }) {
 
 The default theme is dark. Set `data-theme="light"` or `data-theme="dark"` on the document or a subtree. Apply `--sm-background` and `--sm-primary` to your own page shell. Import `@shafiul23/atoms/tokens.css` alone for non-React consumers. The 23 semantic colours come from [Market Dashboard](https://github.com/Shafiul23/market-dashboard/blob/95a54521092c1f0144546d2c1a56b7ccabe7c7d3/src/index.css), with the prefix changed from `--color-` to `--sm-`. Shared gold control values are inherited. Use accent-text for text on canvas, on-accent for gold fills and control for interactive borders. Reserve divider for decorative rules.
 
+## Theme setup
+
+Use one storage key per app. Set the document theme before mounting React and use the same options for the hook.
+
+```tsx
+import { initTheme, ThemeSwitch, useTheme } from '@shafiul23/atoms'
+
+const options = { storageKey: 'appearance', defaultTheme: 'system' } as const
+initTheme(options)
+
+export function Appearance() {
+  const { theme, toggleTheme, resetTheme } = useTheme(options)
+  return <>
+    <ThemeSwitch theme={theme} onToggle={toggleTheme} />
+    <button type="button" onClick={resetTheme}>Follow system</button>
+  </>
+}
+```
+
+For a first paint before the app bundle loads, call `getThemeScript(options)` at build time or on the server. Put the returned JavaScript in a synchronous head script after the theme-color meta tag. Use your CSP nonce if required. Set `updateThemeColor: false` to leave browser chrome alone. The hook synchronises tabs, follows system changes until an explicit choice and keeps working when storage is unavailable. Use `setTheme("light")` or `setTheme("dark")` to choose explicitly.
+
 ## Component guide
 
 See [typed props](https://github.com/Shafiul23/design-system/blob/main/src/index.tsx) and [working examples](https://github.com/Shafiul23/design-system/blob/main/docs/examples.tsx). Native controls accept React event handlers.
 
 | Component | Use |
 | --- | --- |
-| Button | Set variant to primary, secondary or quiet. Defaults to type button. Set type submit for forms. |
+| ThemeSwitch | Pass theme and onToggle. The switch exposes the dark mode state. |
+| Link and ButtonLink | Give navigation a real href. ButtonLink also accepts button size, variant, icons and shape. |
+| Tooltip | Wrap one focusable trigger. Supply content, optional placement and hover delay in milliseconds. |
+| Popover | Pass a trigger button and label. The non-modal panel accepts interactive children. |
+| Spinner | Supply a label for the current operation. |
+| EmptyState | Give a title, optional explanation, icon and action. |
+| Toast | Mount a message in your notification region. Pass onDismiss and optional duration in milliseconds. |
+| Button | Add leadingIcon, trailingIcon, shape="pill" or radius. Set variant to primary, secondary or quiet. Defaults to type button. Set type submit for forms. |
 | IconButton | Supply a descriptive label and an icon child. Use aria-pressed for toggles. |
 | TextField | Supply label and optional hint or error. Error replaces hint and sets aria-invalid. |
-| Select | Pass label, options, value and onValueChange for the animated listbox. Use option children and onChange for a native select. |
+| Select | Set labelPlacement="inline" for compact rows. Pass label, options, value and onValueChange for the animated listbox. Use option children and onChange for a native select. |
 | Checkbox | Pass label and checked or defaultChecked for a form choice. |
 | Switch | Same props as Checkbox for a setting applied immediately. |
 | SegmentedControl | Supply label, unique string options, value and onChange. Use arrow keys within the radio group. |
-| Card | Group related content. Add a heading for each distinct section. |
-| Badge | Label a state with text and a neutral, positive, negative or warning tone. |
+| Card | Compose CardHeader, CardBody and CardFooter or group related content. Add a heading for each distinct section. |
+| Badge | Add indicator, leadingIcon, size and variant. Label a state with text and a neutral, positive, negative or warning tone. |
 | Notice | Use the same tones for feedback. Negative alerts interrupt, so avoid streaming updates here. |
 | Metric | Supply label, preformatted value and optional numeric change in percent. Pass 1.2 for +1.2%. |
 | DepthBar | Supply fraction from 0 to 1 and side bid or ask. Include the number separately for assistive technology. |

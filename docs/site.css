@@ -30,7 +30,7 @@
   --active: #fff3cb;
   --dot: #dcdce0;
 }
-.site a {
+.site a:where(:not(.sm-btn, .sm-link)) {
   color: inherit;
   text-decoration: none;
 }
@@ -42,6 +42,8 @@
   button:not(
     .sm-btn,
     .sm-dropdown button,
+    .sm-theme,
+    .sm-toast button,
     .sm-pagination button,
     [role="tab"]
   ) {
@@ -61,6 +63,8 @@
   button:not(
     .sm-btn,
     .sm-dropdown button,
+    .sm-theme,
+    .sm-toast button,
     .sm-pagination button,
     [role="tab"]
   ):hover,
@@ -71,7 +75,6 @@ aside a:hover {
 .site header,
 .brand,
 .crumb,
-.theme,
 .search,
 aside a,
 .caption,
@@ -129,41 +132,9 @@ kbd,
   width: 14px;
   color: var(--dim);
 }
-.site button.theme[role="switch"] {
-  position: relative;
+.site .sm-theme {
   margin-left: auto;
   flex: none;
-  border-radius: 99px;
-  border: 1px solid var(--sm-control);
-  padding: 4px;
-  gap: 4px;
-  background: var(--sm-surface-raised);
-  color: var(--sm-muted);
-}
-.site button.theme:hover {
-  background: var(--sm-surface-hover);
-}
-.theme::before {
-  content: "";
-  position: absolute;
-  left: 4px;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--sm-accent);
-}
-.theme[aria-checked="true"]::before {
-  transform: translateX(40px);
-}
-.theme svg {
-  position: relative;
-  width: 20px;
-  height: 20px;
-  padding: 8px;
-}
-.theme[aria-checked="true"] svg:last-child,
-.theme[aria-checked="false"] svg:first-child {
-  color: var(--sm-on-accent);
 }
 .site aside {
   position: fixed;

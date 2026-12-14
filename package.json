@@ -46,5 +46,8 @@
   "publishConfig": {
     "access": "public"
   },
-  "types": "./dist/index.d.ts"
+  "types": "./dist/index.d.ts",
+  "dependencies": {
+    "@floating-ui/react": "^0.27.20"
+  }
 }

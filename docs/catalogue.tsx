@@ -65,6 +65,8 @@ const catalogue = [
     "Triggers an action or event when clicked or activated with the keyboard.",
     "<Button onClick={handleSave}>Save changes</Button>",
     [
+      ["leadingIcon / trailingIcon", "ReactNode", "Decorative icons."],
+      ["shape / radius", "rounded | pill / CSS length", "Corner treatment."],
       [
         "variant",
         "primary | secondary | quiet",
@@ -111,6 +113,11 @@ const catalogue = [
     "Lets users choose one option from a list. Use the arrow keys to explore, Enter to select and Escape to cancel.",
     '<Select label="Plan" value={plan} options={plans} onValueChange={setPlan} />',
     [
+      [
+        "labelPlacement",
+        "stacked | inline",
+        "Position the label above or beside the control.",
+      ],
       ...field,
       [
         "options",
@@ -156,13 +163,19 @@ const catalogue = [
       ["children", "ReactNode", "Content inside the card."],
       ["className", "string", "Adds layout styles to the outer div."],
     ],
-    "Card, Button",
+    "Card, CardHeader, CardBody, CardFooter, Button",
   ),
   entry(
     "Badge",
     "Summarises a status in a few words. Connect to see the status change.",
     '<Badge tone="positive">Online</Badge>',
-    tone,
+    [
+      ...tone,
+      ["indicator", "boolean", "Include a status dot."],
+      ["leadingIcon", "ReactNode", "Decorative icon."],
+      ["variant", "subtle | solid | outlined", "Visual emphasis."],
+      ["size", "small | medium", "Badge size."],
+    ],
     "Badge, Button",
   ),
   entry(
@@ -403,6 +416,8 @@ const catalogue = [
     "Reserve space for content while it loads.",
     '<Skeleton shape="block" height={120} />',
     [
+      ["lines", "number", "Number of placeholder lines."],
+      ["animation", "shimmer | pulse | none", "Respects reduced motion."],
       [
         "shape",
         "line | block | circle",
@@ -432,6 +447,106 @@ const catalogue = [
     '<Divider label="or" />',
     [["label", "string", "Optional text in the centre of the rule."]],
     "Divider, Button",
+  ),
+  entry(
+    "ButtonLink",
+    "Give a destination the visual weight of a button.",
+    '<ButtonLink href="#card" shape="pill" trailingIcon="\u2192">Explore cards</ButtonLink>',
+    [
+      ["href", "string", "Destination URL."],
+      ["variant / size", "Button styles", "Same emphasis and size as Button."],
+      ["shape / radius", "rounded | pill / CSS length", "Customise corners."],
+      [
+        "leadingIcon / trailingIcon",
+        "ReactNode",
+        "Decorative icons around the text.",
+      ],
+    ],
+    "ButtonLink",
+  ),
+  entry(
+    "Link",
+    "Navigate within text.",
+    '<Link href="#button">Browse button variants</Link>',
+    [["href", "string", "Destination URL. Native anchor props are supported."]],
+    "Link",
+  ),
+  entry(
+    "ThemeSwitch",
+    "Toggle a light or dark appearance.",
+    '<ThemeSwitch theme={theme} onToggle={toggleTheme} label="Preview dark mode" />',
+    [
+      ["theme", "light | dark", "Current palette."],
+      ["onToggle", "() => void", "Request the opposite palette."],
+      ["label", "string", "Stable accessible name."],
+    ],
+    "ThemeSwitch",
+  ),
+  entry(
+    "Tooltip",
+    "Give a control a short hint on hover or keyboard focus.",
+    '<Tooltip content="Keep a local copy" delay={250}><Button variant="secondary">Download copy</Button></Tooltip>',
+    [
+      ["children", "ReactElement", "Single focusable trigger."],
+      ["content", "string", "Supplementary description."],
+      ["delay", "number", "Hover delay in milliseconds, default 350."],
+      ["placement", "Placement", "Preferred side, default top."],
+    ],
+    "Tooltip, Button",
+  ),
+  entry(
+    "Popover",
+    "Reveal extra detail on demand.",
+    '<Popover label="Sharing details" trigger={<Button variant="secondary">Who can view?</Button>}><strong>Only invited members</strong><p>People need an invitation to open this workspace.</p><Link href="#link">View link options</Link></Popover>',
+    [
+      ["trigger", "ReactElement", "Button forwarding props and ref."],
+      ["label", "string", "Accessible dialog name."],
+      ["placement", "Placement", "Preferred side, default bottom."],
+      ["children", "ReactNode", "Panel content and actions."],
+    ],
+    "Popover, Button, Link",
+  ),
+  entry(
+    "Spinner",
+    "Signal work of unknown duration.",
+    '<Spinner label="Loading files" size="large" />',
+    [
+      ["label", "string", "Screen reader text."],
+      ["size", "small | medium | large", "Defaults to medium."],
+    ],
+    "Spinner",
+  ),
+  entry(
+    "Toast",
+    "Confirm an action without interrupting the task.",
+    '<Toast tone="positive" onDismiss={()=>set(false)}>Preferences saved</Toast>',
+    [
+      ["onDismiss", "() => void", "Remove the toast."],
+      [
+        "duration",
+        "number",
+        "Auto-dismiss after this many milliseconds. Zero keeps it visible.",
+      ],
+      ["dismissLabel", "string", "Accessible close button label."],
+      [
+        "tone",
+        "neutral | positive | warning | negative",
+        "Negative messages use alert semantics.",
+      ],
+    ],
+    "Toast, Button",
+  ),
+  entry(
+    "EmptyState",
+    "Explain why a collection is empty.",
+    '<EmptyState title="No saved items" action={<Button onClick={()=>set(true)}>Save first item</Button>}>Save an item to find it here later.</EmptyState>',
+    [
+      ["title", "string", "Short heading."],
+      ["children", "ReactNode", "Optional explanation."],
+      ["icon", "ReactNode", "Decorative artwork."],
+      ["action", "ReactNode", "Optional next step."],
+    ],
+    "EmptyState, Button",
   ),
 ];
 export const items = Object.entries(categories).flatMap(([category, names]) =>

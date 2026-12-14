@@ -1,6 +1,7 @@
 export const categories = {
-  Actions: ["Button", "IconButton"],
+  Actions: ["Button", "IconButton", "ButtonLink"],
   Inputs: [
+    "ThemeSwitch",
     "TextField",
     "TextArea",
     "Select",
@@ -10,12 +11,37 @@ export const categories = {
     "Slider",
     "SegmentedControl",
   ],
-  Navigation: ["Tabs", "Breadcrumbs", "Pagination"],
-  Feedback: ["Notice", "Progress", "Skeleton", "Dialog", "Modal"],
+  Navigation: ["Link", "Tabs", "Breadcrumbs", "Pagination"],
+  Feedback: [
+    "EmptyState",
+    "Toast",
+    "Spinner",
+    "Popover",
+    "Tooltip",
+    "Notice",
+    "Progress",
+    "Skeleton",
+    "Dialog",
+    "Modal",
+  ],
   "Data display": ["Avatar", "Badge", "DataTable", "Metric", "DepthBar"],
   Layout: ["Card", "Divider", "Disclosure"],
 };
 export const guidance: Record<string, string> = {
+  EmptyState:
+    "Give users a concrete next action and distinguish empty results from loading.",
+  Toast:
+    "Place the toast in your notification region. Keep important messages visible until dismissed. Timed messages pause on hover and focus.",
+  Spinner: "Name the task and remove the status when work completes.",
+  Popover:
+    "Activate the trigger by touch, click or keyboard. Escape restores focus. Use a modal for blocking decisions.",
+  Tooltip:
+    "Use a focusable trigger that forwards its props and ref. Keep essential information visible. Press Escape to dismiss.",
+  ThemeSwitch:
+    "This preview keeps its own state. Connect theme and toggleTheme from useTheme in your app. Call initTheme with the same options before rendering.",
+  Link: "Choose descriptive text that makes sense outside the surrounding paragraph.",
+  ButtonLink:
+    "Use an href for navigation. The browser retains its native open-in-new-tab behaviour.",
   Button:
     'Start with a verb. Give the primary action visual priority and use secondary styling for alternatives. Set type="submit" explicitly inside forms.',
   IconButton:
