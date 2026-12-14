@@ -21,7 +21,7 @@ Open the local URL printed by Vite. Browse the 26 components or press Cmd/Ctrl+K
 
 ## Use in another project
 
-After the first public release, run `npm install @shafiul23/atoms` in a React 19 app. For local testing, run `npm pack` here and install the resulting .tgz in your app. Import the stylesheet once.
+Run `npm install @shafiul23/atoms` in a React 19 app. For local testing, run `npm pack` here and install the resulting .tgz in your app. Import the stylesheet once.
 
 ```tsx
 import '@shafiul23/atoms/styles.css'

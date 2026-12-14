@@ -74,9 +74,7 @@ export function Foundations({
           </p>
           <h2>Use the library</h2>
           <p>
-            Run <code>npm pack</code> in the library and install the resulting
-            tarball in your React 19 project. Import the stylesheet once at the
-            app entry point.
+            Run <code>npm install @shafiul23/atoms</code> in your React 19 project. Import the stylesheet once at the app entry point.
           </p>
           <pre className="frame">
             <code>
