@@ -26,7 +26,7 @@ function entry(
     code:
       'import React, { useState } from "react";\nimport { ' +
       imports +
-      ' } from "@shafiul/ui";\nimport "@shafiul/ui/styles.css";\n\nexport function ' +
+      ' } from "@shafiul/atoms";\nimport "@shafiul/atoms/styles.css";\n\nexport function ' +
       key +
       "(" +
       code,

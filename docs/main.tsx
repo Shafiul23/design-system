@@ -1,3 +1,4 @@
+import { version } from "../package.json";
 import { Button, TextField, Select, Switch } from "../src";
 import { guidance, categories } from "./guidance";
 import React, { useState, useEffect, useRef } from "react";
@@ -154,7 +155,7 @@ function Section({ item }: { item: (typeof items)[number] }) {
   const { id, name, description, Demo, props, code, usage } = item;
   const [mode, set] = useState("Preview");
   const [key, reset] = useState(0);
-  const snippet = "import { " + name + ' } from "@shafiul/ui";\n\n' + usage;
+  const snippet = "import { " + name + ' } from "@shafiul/atoms";\n\n' + usage;
   return (
     <section id={id} aria-label={name}>
       <h1>{name}</h1>
@@ -339,7 +340,7 @@ function App() {
           >
             <path d="M1 8 15 1l14 7-14 7zM1 15l4-2 10 5 10-5 4 2-14 7zM1 22l4-2 10 5 10-5 4 2-14 7z" />
           </svg>
-          Shafiul UI <small>v0.1.0</small>
+          shafiul.atoms <small>v{version}</small>
         </a>
         <button
           ref={menu}

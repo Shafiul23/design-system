@@ -64,7 +64,7 @@ export function Foundations({
       ) : guide.id === "introduction" ? (
         <>
           <p className="intro">
-            Shafiul UI is a collection of React components for forms, feedback
+            My personal library of reusable React components for forms, feedback
             and data display.
           </p>
           <h2>Start with a component</h2>
@@ -81,7 +81,7 @@ export function Foundations({
           <pre className="frame">
             <code>
               {
-                'import "@shafiul/ui/styles.css";\nimport { Button } from "@shafiul/ui";\n\n<Button>Save changes</Button>'
+                'import "@shafiul/atoms/styles.css";\nimport { Button } from "@shafiul/atoms";\n\n<Button>Save changes</Button>'
               }
             </code>
           </pre>
@@ -127,8 +127,8 @@ export function Foundations({
           ))}
           <h2>Apply tokens</h2>
           <p>
-            Import <code>@shafiul/ui/styles.css</code> for all tokens or{" "}
-            <code>@shafiul/ui/tokens.css</code> for{" "}
+            Import <code>@shafiul/atoms/styles.css</code> for all tokens or{" "}
+            <code>@shafiul/atoms/tokens.css</code> for{" "}
             <a href="#colours">colours</a> alone. Set{" "}
             <code>data-theme="light"</code> or <code>data-theme="dark"</code> on
             a parent element.

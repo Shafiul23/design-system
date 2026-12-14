@@ -1,6 +1,6 @@
-# Shafiul UI
+# Atoms
 
-A private React 19 and TypeScript component library with interactive documentation.
+My personal library of reusable UI components, built with React 19 and TypeScript.
 
 [Dark preview](docs/dark.png) · [Light preview](docs/light.png) · [Interactive examples in TSX](docs/examples.tsx)
 
@@ -21,11 +21,11 @@ Open the local URL printed by Vite. Browse the 26 components or press Cmd/Ctrl+K
 
 ## Use in another project
 
-Run `npm pack` here. Install the resulting tarball from your React 19 app with `npm install ../design-system/shafiul-ui-0.1.0.tgz`, adjusting the relative path. No registry publication is required. Import the stylesheet once.
+Run `npm pack` here. Install the resulting tarball from your React 19 app with `npm install ../atoms/shafiul-atoms-0.2.0.tgz`, adjusting the relative path. No registry publication is required. Import the stylesheet once.
 
 ```tsx
-import '@shafiul/ui/styles.css'
-import { Card, Metric, Button } from '@shafiul/ui'
+import '@shafiul/atoms/styles.css'
+import { Card, Metric, Button } from '@shafiul/atoms'
 
 export function Quote({ refresh }: { refresh: () => void }) {
   return (
@@ -39,7 +39,7 @@ export function Quote({ refresh }: { refresh: () => void }) {
 }
 ```
 
-The default theme is dark. Set `data-theme="light"` or `data-theme="dark"` on the document or a subtree. Apply `--sm-background` and `--sm-primary` to your own page shell. Import `@shafiul/ui/tokens.css` alone for non-React consumers. The 23 semantic colours come from [Market Dashboard](https://github.com/Shafiul23/market-dashboard/blob/95a54521092c1f0144546d2c1a56b7ccabe7c7d3/src/index.css), with the prefix changed from `--color-` to `--sm-`. Shared gold control values are inherited. Use accent-text for text on canvas, on-accent for gold fills and control for interactive borders. Reserve divider for decorative rules.
+The default theme is dark. Set `data-theme="light"` or `data-theme="dark"` on the document or a subtree. Apply `--sm-background` and `--sm-primary` to your own page shell. Import `@shafiul/atoms/tokens.css` alone for non-React consumers. The 23 semantic colours come from [Market Dashboard](https://github.com/Shafiul23/market-dashboard/blob/95a54521092c1f0144546d2c1a56b7ccabe7c7d3/src/index.css), with the prefix changed from `--color-` to `--sm-`. Shared gold control values are inherited. Use accent-text for text on canvas, on-accent for gold fills and control for interactive borders. Reserve divider for decorative rules.
 
 ## Component guide
 
