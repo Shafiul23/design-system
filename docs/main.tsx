@@ -155,7 +155,7 @@ function Section({ item }: { item: (typeof items)[number] }) {
   const { id, name, description, Demo, props, code, usage } = item;
   const [mode, set] = useState("Preview");
   const [key, reset] = useState(0);
-  const snippet = "import { " + name + ' } from "@shafiul/atoms";\n\n' + usage;
+  const snippet = "import { " + name + ' } from "@shafiul23/atoms";\n\n' + usage;
   return (
     <section id={id} aria-label={name}>
       <h1>{name}</h1>

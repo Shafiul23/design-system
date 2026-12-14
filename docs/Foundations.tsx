@@ -81,7 +81,7 @@ export function Foundations({
           <pre className="frame">
             <code>
               {
-                'import "@shafiul/atoms/styles.css";\nimport { Button } from "@shafiul/atoms";\n\n<Button>Save changes</Button>'
+                'import "@shafiul23/atoms/styles.css";\nimport { Button } from "@shafiul23/atoms";\n\n<Button>Save changes</Button>'
               }
             </code>
           </pre>
@@ -127,8 +127,8 @@ export function Foundations({
           ))}
           <h2>Apply tokens</h2>
           <p>
-            Import <code>@shafiul/atoms/styles.css</code> for all tokens or{" "}
-            <code>@shafiul/atoms/tokens.css</code> for{" "}
+            Import <code>@shafiul23/atoms/styles.css</code> for all tokens or{" "}
+            <code>@shafiul23/atoms/tokens.css</code> for{" "}
             <a href="#colours">colours</a> alone. Set{" "}
             <code>data-theme="light"</code> or <code>data-theme="dark"</code> on
             a parent element.

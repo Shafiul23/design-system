@@ -1,6 +1,6 @@
 # Publishing Atoms
 
-Verify npm whoami and ownership of the shafiul user or organisation. Change the scope consistently before publishing if needed. Use Node 24 with current npm 11, a clean main checkout and account 2FA.
+Verify npm whoami and ownership of the shafiul23 user or organisation. Change the scope consistently before publishing if needed. Use Node 24 with current npm 11, a clean main checkout and account 2FA.
 
 First release from a signed-in maintainer's machine
 
@@ -9,8 +9,8 @@ npm ci
 CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" npm run check
 npm pack
 node scripts/check-package.mjs
-npm publish ./shafiul-atoms-0.2.0.tgz --access public
-npm view @shafiul/atoms@0.2.0 version repository.url dist.integrity
+npm publish ./shafiul23-atoms-0.2.0.tgz --access public
+npm view @shafiul23/atoms@0.2.0 version repository.url dist.integrity
 ```
 
 In npm package settings add a GitHub Actions trusted publisher with owner Shafiul23, repository design-system and workflow publish.yml. Leave environment blank and permit direct publishing. No npm token belongs in GitHub.

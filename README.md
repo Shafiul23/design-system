@@ -21,11 +21,11 @@ Open the local URL printed by Vite. Browse the 26 components or press Cmd/Ctrl+K
 
 ## Use in another project
 
-After the first public release, run `npm install @shafiul/atoms` in a React 19 app. For local testing, run `npm pack` here and install the resulting .tgz in your app. Import the stylesheet once.
+After the first public release, run `npm install @shafiul23/atoms` in a React 19 app. For local testing, run `npm pack` here and install the resulting .tgz in your app. Import the stylesheet once.
 
 ```tsx
-import '@shafiul/atoms/styles.css'
-import { Card, Metric, Button } from '@shafiul/atoms'
+import '@shafiul23/atoms/styles.css'
+import { Card, Metric, Button } from '@shafiul23/atoms'
 
 export function Quote({ refresh }: { refresh: () => void }) {
   return (
@@ -39,7 +39,7 @@ export function Quote({ refresh }: { refresh: () => void }) {
 }
 ```
 
-The default theme is dark. Set `data-theme="light"` or `data-theme="dark"` on the document or a subtree. Apply `--sm-background` and `--sm-primary` to your own page shell. Import `@shafiul/atoms/tokens.css` alone for non-React consumers. The 23 semantic colours come from [Market Dashboard](https://github.com/Shafiul23/market-dashboard/blob/95a54521092c1f0144546d2c1a56b7ccabe7c7d3/src/index.css), with the prefix changed from `--color-` to `--sm-`. Shared gold control values are inherited. Use accent-text for text on canvas, on-accent for gold fills and control for interactive borders. Reserve divider for decorative rules.
+The default theme is dark. Set `data-theme="light"` or `data-theme="dark"` on the document or a subtree. Apply `--sm-background` and `--sm-primary` to your own page shell. Import `@shafiul23/atoms/tokens.css` alone for non-React consumers. The 23 semantic colours come from [Market Dashboard](https://github.com/Shafiul23/market-dashboard/blob/95a54521092c1f0144546d2c1a56b7ccabe7c7d3/src/index.css), with the prefix changed from `--color-` to `--sm-`. Shared gold control values are inherited. Use accent-text for text on canvas, on-accent for gold fills and control for interactive borders. Reserve divider for decorative rules.
 
 ## Component guide
 
